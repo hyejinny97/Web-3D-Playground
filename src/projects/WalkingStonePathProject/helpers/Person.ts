@@ -29,6 +29,7 @@ class Person implements PersonType {
     this.transformEntity();
     this.connectEntityToModel(this.entity!, this.model!);
     this.setupAnimation();
+    this.calculateBoundingRadius();
   }
 
   private async loadGLTF() {
@@ -55,6 +56,7 @@ class Person implements PersonType {
     this.entity.maxSpeed = 30;
     this.entity.maxForce = 50;
     this.entity.mass = 0.5;
+    this.entity.smoother = new YUKA.Smoother(20);
   }
 
   private connectEntityToModel(entity: YUKA.GameEntity, model: THREE.Object3D) {
@@ -87,10 +89,27 @@ class Person implements PersonType {
     });
   }
 
+  private calculateBoundingRadius() {
+    if (!this.model || !this.entity) return;
+    const box = new THREE.Box3().setFromObject(this.model);
+    const size = box.getSize(new THREE.Vector3());
+    this.entity.boundingRadius = Math.max(size.x, size.z) / 2;
+  }
+
+  setObstacles(obstacles: YUKA.GameEntity[]) {
+    if (!this.entity) return;
+    const behavior = new YUKA.ObstacleAvoidanceBehavior(obstacles);
+    behavior.weight = 2;
+    behavior.dBoxMinLength = 2;
+    behavior.brakingWeight = 0.2;
+    this.entity.steering.add(behavior);
+  }
+
   setTarget(target: YUKA.Vector3) {
     if (!this.entity) return;
     this.target = target;
     const behavior = new YUKA.ArriveBehavior(target);
+    behavior.weight = 1;
     behavior.tolerance = ARRIVE_TOLERANCE;
     behavior.active = false;
     this.entity.steering.add(behavior);
@@ -98,7 +117,13 @@ class Person implements PersonType {
 
   seek() {
     if (!this.entity || !this.target) return;
-    this.entity.steering.behaviors[0].active = true;
+
+    const arriveBehavior = this.entity.steering.behaviors.find(
+      (behavior) => behavior instanceof YUKA.ArriveBehavior,
+    );
+    if (arriveBehavior) {
+      arriveBehavior.active = true;
+    }
   }
 
   private animate(time: number) {

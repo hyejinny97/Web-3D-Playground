@@ -70,7 +70,7 @@ class WalkingStonePathProject extends BaseProject {
   async setupModel() {
     const loadingManager = this.generateLoadingManager();
     this.ground = new Ground({ loadingManager });
-    const stone = new Stone({ loadingManager, count: 10 });
+    const stone = new Stone({ loadingManager, count: 5 });
     this.person = new Person({ loadingManager });
     this.point = new Point();
 
@@ -92,6 +92,7 @@ class WalkingStonePathProject extends BaseProject {
     entities.forEach((entity) => this.entityManager.add(entity));
     models.forEach((model) => this.scene?.add(model));
 
+    this.person.setObstacles(stone.entities);
     this.person.setTarget(this.point.position);
   }
 

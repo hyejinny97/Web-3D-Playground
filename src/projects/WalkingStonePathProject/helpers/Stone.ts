@@ -34,13 +34,14 @@ class Stone implements StoneType {
     this.entities.forEach((entity, idx) =>
       this.connectEntityToModel(entity!, this.models[idx]),
     );
+    this.calculateBoundingRadius();
   }
 
   private async loadGLTF() {
     const loader = new GLTFLoader(this.loadingManager);
     this.gltf = await loader.loadAsync("/models/stone.glb");
 
-    const SIZE = 0.002;
+    const SIZE = 0.0025;
     this.gltf.scene.scale.set(SIZE, SIZE, SIZE);
     this.gltf.scene.updateMatrixWorld(true);
 
@@ -86,10 +87,20 @@ class Stone implements StoneType {
       entity.scale.set(SIZE, SIZE, SIZE);
       entity.rotation.fromEuler(0, -2 * Math.PI * Math.random(), 0);
       entity.position.set(
-        (Math.random() - 0.5) * GROUND_SIZE.width * 0.7,
+        (Math.random() - 0.5) * GROUND_SIZE.width ** 0.5,
         0,
-        (Math.random() - 0.5) * GROUND_SIZE.height * 0.7,
+        (Math.random() - 0.5) * GROUND_SIZE.height ** 0.5,
       );
+    });
+  }
+
+  private calculateBoundingRadius() {
+    this.models.forEach((model, idx) => {
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const radius = Math.max(size.x, size.z) / 2;
+      const entity = this.entities[idx];
+      entity.boundingRadius = radius * entity.scale.x;
     });
   }
 }
