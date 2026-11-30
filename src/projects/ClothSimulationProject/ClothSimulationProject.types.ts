@@ -6,7 +6,7 @@ export type ClothTextureType = keyof typeof CLOTH_TEXTURES;
 
 export interface LoadManagerType {
   onStart: () => void;
-  onProgress: (count: number, total: number) => void;
+  onProgress: (percent: number) => void;
   onLoad: () => void;
 }
 

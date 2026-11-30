@@ -5,7 +5,7 @@ export type GrassTextureType = keyof typeof GRASS_TEXTURES;
 
 export interface LoadingOptionsType {
   onStart: () => void;
-  onProgress: (count: number, total: number) => void;
+  onProgress: (percent: number) => void;
   onLoad: () => void;
 }
 
