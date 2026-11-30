@@ -34,6 +34,7 @@ import image_url_orca_seal from "@/assets/images/projects/orca_seal.png";
 import image_url_wild_geese from "@/assets/images/projects/wild_geese.png";
 import image_url_bullfight from "@/assets/images/projects/bullfight.png";
 import image_url_lion_buffalos from "@/assets/images/projects/lion_buffalos.png";
+import image_url_stone_path from "@/assets/images/projects/stone_path.png";
 
 export const BASIC_PROJECT: ProjectType = {
   id: "base",
@@ -309,7 +310,7 @@ const GAME_AI_PROJECTS: ProjectType[] = [
   {
     id: "stone-path",
     title: "Walking on a stone path",
-    imageUrl: "",
+    imageUrl: image_url_stone_path,
     tags: [TAGS.yuka, TAGS.avoidance, TAGS.arrive, TAGS.gltf],
     component: lazy(
       () => import("@/components/projects/WalkingStonePathCanvas"),
