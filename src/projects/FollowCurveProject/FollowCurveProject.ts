@@ -9,6 +9,7 @@ import CarHelper from "./helpers/CarHelper";
 import PathHelper from "./helpers/PathHelper";
 import type { ActionType } from "@/components/projects/FollowCurveCanvas/FollowCurveCanvas.types";
 import { MAX_SPEED, MIN_SPEED } from "./FollowCurveProject.constants";
+import { throttle } from "@/utils/throttle";
 
 type FollowCurveProjectProps = ConstructorProps & {
   loadingOptions: LoadingOptionsType;
@@ -28,6 +29,7 @@ class FollowCurveProject extends BaseProject {
   declare private handleKeyUp: (e: KeyboardEvent) => void;
   declare private dispatch: ActionDispatch<[action: ActionType]>;
   declare private setSpeedProgress: Dispatch<React.SetStateAction<number>>;
+  private throttleSpeed: (() => void) | null = null;
 
   constructor({
     canvasEl,
@@ -142,13 +144,21 @@ class FollowCurveProject extends BaseProject {
     this.carHelper.update(time);
     this.pathHelper?.update(time);
     if (this.carHelper.speed !== null) {
-      this.setSpeedProgress(
-        Math.trunc(
-          (this.carHelper.speed /
-            this.carHelper.rpsToSpeed(MAX_SPEED - MIN_SPEED)) *
-            100,
-        ),
-      );
+      if (this.throttleSpeed) {
+        this.throttleSpeed();
+      } else {
+        const changeSpeedProgress = () => {
+          this.setSpeedProgress(
+            Math.trunc(
+              (this.carHelper.speed! /
+                this.carHelper.rpsToSpeed(MAX_SPEED - MIN_SPEED)) *
+                100,
+            ),
+          );
+        };
+        changeSpeedProgress();
+        this.throttleSpeed = throttle(changeSpeedProgress, 200);
+      }
     }
     if (this.zoomToCar) {
       this.zoomIn();
