@@ -11,7 +11,7 @@ export type GroundTextureType = keyof typeof GROUND_TEXTURES;
 
 export interface LoadManagerType {
   onStart: () => void;
-  onProgress: (count: number, total: number) => void;
+  onProgress: (percent: number) => void;
   onLoad: () => void;
 }
 

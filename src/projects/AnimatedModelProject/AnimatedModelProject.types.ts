@@ -6,7 +6,7 @@ export type AnimationNameType = (typeof ANIMATIONS)[number];
 
 export interface LoadingOptionsType {
   onStart: () => void;
-  onProgress: (count: number, total: number) => void;
+  onProgress: (percent: number) => void;
   onLoad: () => void;
 }
 

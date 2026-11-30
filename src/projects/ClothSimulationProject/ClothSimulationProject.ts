@@ -85,7 +85,8 @@ class ClothSimulationProject extends BaseProject {
     const { onStart, onProgress, onLoad } = this.loadManager;
     const manager = new THREE.LoadingManager(
       onLoad,
-      (_: string, loaded: number, total: number) => onProgress(loaded, total),
+      (_: string, loaded: number, total: number) =>
+        onProgress((loaded / total) * 100),
     );
     manager.onStart = onStart;
     return manager;

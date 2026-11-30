@@ -13,7 +13,7 @@ export type MuzzleDirectionStateType = "up" | "down" | "idle";
 
 export interface LoadManagerType {
   onStart: () => void;
-  onProgress: (count: number, total: number) => void;
+  onProgress: (percent: number) => void;
   onLoad: () => void;
 }
 

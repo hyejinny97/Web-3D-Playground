@@ -5,7 +5,7 @@ export type CarPedalStateType = (typeof CAR_PEDAL_STATES)[number];
 
 export interface LoadingOptionsType {
   onStart: () => void;
-  onProgress: (count: number, total: number) => void;
+  onProgress: (percent: number) => void;
   onLoad: () => void;
 }
 
