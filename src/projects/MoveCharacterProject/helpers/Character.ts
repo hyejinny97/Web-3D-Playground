@@ -43,7 +43,7 @@ class Character implements CharacterType {
 
   private async loadModel() {
     const loader = new GLTFLoader(this.loadingManager);
-    this.gltf = await loader.loadAsync("/models/woman_with_headphone.gltf");
+    this.gltf = await loader.loadAsync("/models/woman_with_headphone.glb");
     this.root = this.gltf.scene;
   }
 
