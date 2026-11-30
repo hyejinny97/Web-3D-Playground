@@ -53,7 +53,7 @@ class Person implements PersonType {
 
   private setupEntity() {
     this.entity = new YUKA.Vehicle();
-    this.entity.maxSpeed = 30;
+    this.entity.maxSpeed = 50;
     this.entity.maxForce = 50;
     this.entity.mass = 0.5;
     this.entity.smoother = new YUKA.Smoother(20);
@@ -93,14 +93,14 @@ class Person implements PersonType {
     if (!this.model || !this.entity) return;
     const box = new THREE.Box3().setFromObject(this.model);
     const size = box.getSize(new THREE.Vector3());
-    this.entity.boundingRadius = Math.max(size.x, size.z) / 2;
+    this.entity.boundingRadius = (size.x ** 2 + size.z ** 2) ** 0.5 / 2;
   }
 
   setObstacles(obstacles: YUKA.GameEntity[]) {
     if (!this.entity) return;
     const behavior = new YUKA.ObstacleAvoidanceBehavior(obstacles);
     behavior.weight = 2;
-    behavior.dBoxMinLength = 2;
+    behavior.dBoxMinLength = 3;
     behavior.brakingWeight = 0.2;
     this.entity.steering.add(behavior);
   }

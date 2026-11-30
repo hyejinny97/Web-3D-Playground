@@ -82,25 +82,64 @@ class Stone implements StoneType {
   }
 
   private transformEntities() {
-    this.entities.forEach((entity) => {
-      const SIZE = Math.random() + 1;
-      entity.scale.set(SIZE, SIZE, SIZE);
-      entity.rotation.fromEuler(0, -2 * Math.PI * Math.random(), 0);
-      entity.position.set(
-        (Math.random() - 0.5) * GROUND_SIZE.width ** 0.5,
-        0,
-        (Math.random() - 0.5) * GROUND_SIZE.height ** 0.5,
+    const ATTEMPTS_LIMIT = this.count * 7;
+    const box = new THREE.Box3().setFromObject(this.models[0]);
+    const size = box.getSize(new THREE.Vector3());
+    const placedPositions: THREE.Vector3Like[] = [];
+    let attempts = 0;
+
+    const getDistance = (
+      a: THREE.Vector3Like,
+      b: THREE.Vector3Like,
+    ): number => {
+      return Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
+    };
+
+    const isOverlap = (
+      position: THREE.Vector3Like,
+      minDistance: number,
+    ): boolean => {
+      if (ATTEMPTS_LIMIT < attempts) return false;
+      attempts++;
+      return placedPositions.some(
+        (placedPosition) =>
+          getDistance(placedPosition, position) <= minDistance,
       );
+    };
+
+    const calculatePosition = (scaleSize: number): THREE.Vector3Like => {
+      const minDistance = size.length() * scaleSize * 0.8;
+      const position = {
+        x: (Math.random() - 0.5) * GROUND_SIZE.width ** 0.5,
+        y: 0,
+        z: (Math.random() - 0.5) * GROUND_SIZE.height ** 0.5,
+      };
+
+      if (isOverlap(position, minDistance)) {
+        return calculatePosition(scaleSize);
+      } else {
+        placedPositions.push(position);
+        return position;
+      }
+    };
+
+    this.entities.forEach((entity) => {
+      const scaleSize = Math.random() + 1;
+      const { x, y, z } = calculatePosition(scaleSize);
+
+      entity.scale.set(scaleSize, scaleSize, scaleSize);
+      entity.rotation.fromEuler(0, -2 * Math.PI * Math.random(), 0);
+      entity.position.set(x, y, z);
     });
   }
 
   private calculateBoundingRadius() {
     this.models.forEach((model, idx) => {
       const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const radius = Math.max(size.x, size.z) / 2;
+      const sphere = new THREE.Sphere();
+      box.getBoundingSphere(sphere);
       const entity = this.entities[idx];
-      entity.boundingRadius = radius * entity.scale.x;
+      entity.boundingRadius = sphere.radius;
     });
   }
 }
