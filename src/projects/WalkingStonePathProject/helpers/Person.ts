@@ -34,7 +34,7 @@ class Person implements PersonType {
 
   private async loadGLTF() {
     const loader = new GLTFLoader(this.loadingManager);
-    this.gltf = await loader.loadAsync("/models/woman_with_headphone.gltf");
+    this.gltf = await loader.loadAsync("/models/woman_with_headphone.glb");
   }
 
   private setupModel() {
