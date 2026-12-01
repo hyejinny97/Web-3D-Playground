@@ -318,12 +318,23 @@ const GAME_AI_PROJECTS: ProjectType[] = [
   },
 ];
 
+const CAMERA_PROJECTS: ProjectType[] = [
+  {
+    id: "cameras",
+    title: "Types of cameras",
+    imageUrl: "",
+    tags: [],
+    component: lazy(() => import("@/components/projects/CamerasCanvas")),
+  },
+];
+
 export const ALL_PROJECTS = [
   BASIC_PROJECT,
   ...MODEL_PROJECTS,
   ...THREE_D_FILE_PROJECTS,
   ...PHYSICS_PROJECTS,
   ...GAME_AI_PROJECTS,
+  ...CAMERA_PROJECTS,
 ];
 
 export const PROJECTS_BY_DOMAIN = [
@@ -331,4 +342,5 @@ export const PROJECTS_BY_DOMAIN = [
   { domain: "3D File", projects: THREE_D_FILE_PROJECTS },
   { domain: "Physics", projects: PHYSICS_PROJECTS },
   { domain: "Game AI", projects: GAME_AI_PROJECTS },
+  { domain: "Camera", projects: CAMERA_PROJECTS },
 ];
