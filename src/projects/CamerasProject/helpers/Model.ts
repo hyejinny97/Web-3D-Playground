@@ -77,7 +77,7 @@ class Model implements ModelType {
     mesh.position.set(
       PLANE_SIZE.width / 6,
       SPHERE_RADIUS,
-      PLANE_SIZE.height / 6,
+      PLANE_SIZE.height / 4,
     );
   }
 
