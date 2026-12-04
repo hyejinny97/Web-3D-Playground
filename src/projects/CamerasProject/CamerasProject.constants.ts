@@ -8,3 +8,5 @@ export const PLANE_SIZE = {
 } as const;
 
 export const SPHERE_RADIUS = 1 as const;
+
+export const PROJECTION = ["Perspective", "Orthographic"] as const;

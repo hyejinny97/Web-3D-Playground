@@ -1,4 +1,7 @@
 import * as THREE from "three";
+import type { PROJECTION } from "./CamerasProject.constants";
+
+export type ProjectionType = (typeof PROJECTION)[number];
 
 export interface ModelType {
   root: THREE.Group;

@@ -5,6 +5,8 @@ import Model from "./helpers/Model";
 import PerspectiveCameraService from "./helpers/PerspectiveCameraService";
 import type { ConstructorProps } from "@/types/project";
 import { OrbitControls } from "three/examples/jsm/Addons.js";
+import type { ProjectionType } from "./CamerasProject.types";
+import { PROJECTION } from "./CamerasProject.constants";
 
 type CamerasProjectType = Required<ConstructorProps> & {
   view1El: HTMLDivElement;
@@ -18,6 +20,7 @@ class CamerasProject extends BaseProject {
   declare private sceneCameraService: PerspectiveCameraService;
   declare private observerCamera: THREE.PerspectiveCamera;
   declare private cameraControls: OrbitControls[];
+  private projection: ProjectionType = PROJECTION[0];
 
   constructor({ canvasEl, controlUI, view1El, view2El }: CamerasProjectType) {
     super({ canvasEl, controlUI });
@@ -72,6 +75,10 @@ class CamerasProject extends BaseProject {
   setupModel() {
     const model = new Model();
     this.scene?.add(model.root);
+  }
+
+  changeProjection(projection: ProjectionType) {
+    this.projection = projection;
   }
 
   setScissorForViewEl(viewEl: HTMLDivElement): number {
