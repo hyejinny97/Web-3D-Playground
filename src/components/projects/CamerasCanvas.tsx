@@ -11,6 +11,11 @@ import Label from "@jinni-labs/ui/Label";
 import type { ProjectionType } from "@/projects/CamerasProject/CamerasProject.types";
 import { PROJECTION } from "@/projects/CamerasProject/CamerasProject.constants";
 
+const PROJECTION_LIST = [
+  PROJECTION.perspective,
+  PROJECTION.orthographic,
+] as const;
+
 const CamerasCanvas = () => {
   const projectRef = useRef<CamerasProject>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -18,7 +23,7 @@ const CamerasCanvas = () => {
   const view2Ref = useRef<HTMLDivElement>(null);
   const { add, remove, removeGroup, clearAll } = useControl();
   const [selectedProjection, setSelectedProjection] = useState<ProjectionType>(
-    PROJECTION[0],
+    PROJECTION.perspective,
   );
 
   const select = (event: ChangeEvent<HTMLInputElement>) => {
@@ -77,7 +82,7 @@ const CamerasCanvas = () => {
           onChange={select}
         >
           <Stack direction="row" spacing={10}>
-            {PROJECTION.map((projection) => (
+            {PROJECTION_LIST.map((projection) => (
               <Label
                 className="whitespace-nowrap"
                 key={projection}

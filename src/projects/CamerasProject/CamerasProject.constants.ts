@@ -9,4 +9,9 @@ export const PLANE_SIZE = {
 
 export const SPHERE_RADIUS = 1 as const;
 
-export const PROJECTION = ["Perspective", "Orthographic"] as const;
+export const PROJECTION = {
+  perspective: "Perspective",
+  orthographic: "Orthographic",
+} as const;
+
+export const ORTHOGRAPHIC_FRUSTUM_HEIGHT = 8 as const;

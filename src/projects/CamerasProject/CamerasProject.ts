@@ -6,7 +6,11 @@ import PerspectiveCameraService from "./helpers/PerspectiveCameraService";
 import type { ConstructorProps } from "@/types/project";
 import { OrbitControls } from "three/examples/jsm/Addons.js";
 import type { ProjectionType } from "./CamerasProject.types";
-import { PROJECTION } from "./CamerasProject.constants";
+import {
+  ORTHOGRAPHIC_FRUSTUM_HEIGHT,
+  PROJECTION,
+} from "./CamerasProject.constants";
+import OrthographicCameraService from "./helpers/OrthographicCameraService";
 
 type CamerasProjectType = Required<ConstructorProps> & {
   view1El: HTMLDivElement;
@@ -17,59 +21,102 @@ type CamerasProjectType = Required<ConstructorProps> & {
 class CamerasProject extends BaseProject {
   private view1El: HTMLDivElement;
   private view2El: HTMLDivElement;
-  declare private sceneCameraService: PerspectiveCameraService;
+  declare private projection: ProjectionType;
+  declare private cameraServiceMap: {
+    [PROJECTION.perspective]: PerspectiveCameraService;
+    [PROJECTION.orthographic]: OrthographicCameraService;
+  };
   declare private observerCamera: THREE.PerspectiveCamera;
   declare private cameraControls: OrbitControls[];
-  private projection: ProjectionType = PROJECTION[0];
 
   constructor({ canvasEl, controlUI, view1El, view2El }: CamerasProjectType) {
     super({ canvasEl, controlUI });
+
+    this.projection = PROJECTION.perspective;
     this.view1El = view1El;
     this.view2El = view2El;
     this.cameraControls = [];
-    this.setupControls();
-  }
 
-  init() {
     this.setupRenderer();
     this.setupScene();
     this.setupCamera();
+    this.setupControls();
     this.setupLight();
     this.setupModel();
     this.setupResizeObserver();
   }
 
+  init() {}
+
   setupCamera() {
     if (!this.controlUI || !this.scene) return;
 
+    const SCENE_CAMERA_POSITION = new THREE.Vector3(0, 3, 10);
+    const SCENE_CAMERA_LOOK_AT = new THREE.Vector3(0, 2, 0);
     const aspect = this.canvasEl.clientWidth / this.canvasEl.clientHeight;
-    this.sceneCameraService = new PerspectiveCameraService({
-      aspect,
-      controlUI: this.controlUI,
-    });
+
+    this.cameraServiceMap = {
+      Perspective: new PerspectiveCameraService({
+        aspect,
+        controlUI: this.controlUI,
+      }),
+      Orthographic: new OrthographicCameraService({
+        aspect,
+        controlUI: this.controlUI,
+      }),
+    };
+
+    this.cameraServiceMap["Perspective"].camera.position.copy(
+      SCENE_CAMERA_POSITION,
+    );
+    this.cameraServiceMap["Orthographic"].camera.position.copy(
+      SCENE_CAMERA_POSITION,
+    );
+    this.cameraServiceMap["Perspective"].camera.lookAt(SCENE_CAMERA_LOOK_AT);
+    this.cameraServiceMap["Orthographic"].camera.lookAt(SCENE_CAMERA_LOOK_AT);
+
+    const cameraService = this.cameraServiceMap[this.projection];
+    cameraService.createControlUI();
+    this.scene.add(cameraService.cameraHelper!);
+
     this.observerCamera = new THREE.PerspectiveCamera(47, aspect, 1, 1000);
-
-    this.sceneCameraService.camera.position.set(0, 3, 10);
-    this.sceneCameraService.camera.lookAt(0, 2, 0);
     this.observerCamera.position.set(20, 3, 20);
-
-    this.sceneCameraService.createControlUI();
-    this.scene.add(this.sceneCameraService.cameraHelper!);
   }
 
   setupControls() {
-    const sceneCameraControl = new OrbitControls(
-      this.sceneCameraService.camera,
-      this.view1El,
-    );
+    const SCENE_CAMERA_TARGET = new THREE.Vector3(0, 2, 0);
+    const pSceneCamera = this.cameraServiceMap["Perspective"].camera;
+    const oSceneCamera = this.cameraServiceMap["Orthographic"].camera;
+
+    const pSceneCameraControl = new OrbitControls(pSceneCamera, this.view1El);
+    const oSceneCameraControl = new OrbitControls(oSceneCamera, this.view1El);
     const observerCameraControl = new OrbitControls(
       this.observerCamera,
       this.view2El,
     );
 
-    sceneCameraControl.target.set(0, 2, 0);
-    sceneCameraControl.update();
-    this.cameraControls.push(sceneCameraControl, observerCameraControl);
+    pSceneCameraControl.target.copy(SCENE_CAMERA_TARGET);
+    oSceneCameraControl.target.copy(SCENE_CAMERA_TARGET);
+    pSceneCameraControl.update();
+    oSceneCameraControl.update();
+
+    switch (this.projection) {
+      case "Perspective":
+        pSceneCameraControl.enabled = true;
+        oSceneCameraControl.enabled = false;
+        break;
+      case "Orthographic":
+        pSceneCameraControl.enabled = false;
+        oSceneCameraControl.enabled = true;
+    }
+
+    this.cameraServiceMap["Perspective"].orbitControls = pSceneCameraControl;
+    this.cameraServiceMap["Orthographic"].orbitControls = oSceneCameraControl;
+    this.cameraControls.push(
+      pSceneCameraControl,
+      oSceneCameraControl,
+      observerCameraControl,
+    );
   }
 
   setupModel() {
@@ -78,7 +125,30 @@ class CamerasProject extends BaseProject {
   }
 
   changeProjection(projection: ProjectionType) {
+    const prevCameraService = this.cameraServiceMap[this.projection];
+    prevCameraService.reset();
+    this.scene?.remove(prevCameraService.cameraHelper);
+
     this.projection = projection;
+    const cameraService = this.cameraServiceMap[this.projection];
+    cameraService.createControlUI();
+    this.scene?.add(cameraService.cameraHelper);
+
+    const pSceneCameraControl =
+      this.cameraServiceMap["Perspective"].orbitControls;
+    const oSceneCameraControl =
+      this.cameraServiceMap["Orthographic"].orbitControls;
+    if (pSceneCameraControl && oSceneCameraControl) {
+      switch (this.projection) {
+        case "Perspective":
+          pSceneCameraControl.enabled = true;
+          oSceneCameraControl.enabled = false;
+          break;
+        case "Orthographic":
+          pSceneCameraControl.enabled = false;
+          oSceneCameraControl.enabled = true;
+      }
+    }
   }
 
   setScissorForViewEl(viewEl: HTMLDivElement): number {
@@ -105,28 +175,39 @@ class CamerasProject extends BaseProject {
 
   draw() {
     if (!this.renderer) return;
+
+    const cameraService = this.cameraServiceMap[this.projection];
+    const sceneCamera = cameraService.camera;
     this.renderer.setScissorTest(true);
 
     // Render View 1
     const view1Aspect = this.setScissorForViewEl(this.view1El);
-    this.sceneCameraService.camera.aspect = view1Aspect;
-    this.sceneCameraService.camera.updateProjectionMatrix();
-
-    if (this.sceneCameraService.cameraHelper) {
-      this.sceneCameraService.cameraHelper.update();
-      this.sceneCameraService.cameraHelper.visible = false;
+    switch (this.projection) {
+      case "Perspective":
+        if (sceneCamera instanceof THREE.PerspectiveCamera) {
+          sceneCamera.aspect = view1Aspect;
+          sceneCamera.updateProjectionMatrix();
+        }
+        break;
+      case "Orthographic":
+        if (sceneCamera instanceof THREE.OrthographicCamera) {
+          sceneCamera.left = (ORTHOGRAPHIC_FRUSTUM_HEIGHT * view1Aspect) / -2;
+          sceneCamera.right = (ORTHOGRAPHIC_FRUSTUM_HEIGHT * view1Aspect) / 2;
+          sceneCamera.updateProjectionMatrix();
+        }
     }
 
-    this.renderer.render(this.scene!, this.sceneCameraService.camera);
+    cameraService.cameraHelper.update();
+    cameraService.cameraHelper.visible = false;
+
+    this.renderer.render(this.scene!, sceneCamera);
 
     // Render View 2
     const view2Aspect = this.setScissorForViewEl(this.view2El);
     this.observerCamera.aspect = view2Aspect;
     this.observerCamera.updateProjectionMatrix();
 
-    if (this.sceneCameraService.cameraHelper) {
-      this.sceneCameraService.cameraHelper.visible = true;
-    }
+    cameraService.cameraHelper.visible = true;
 
     this.renderer.render(this.scene!, this.observerCamera);
   }
