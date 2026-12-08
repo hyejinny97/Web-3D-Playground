@@ -79,6 +79,7 @@ class OrthographicCameraService implements OrthographicCameraServiceType {
         step: 0.1,
         initValue: DEFAULT_OPTIONS.zoom,
         update: (value) => this.updateCamera({ option: "zoom", value }),
+        listen: () => this.camera.zoom,
       },
     ]);
   }

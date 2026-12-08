@@ -170,6 +170,7 @@ export const useListen = (
         const value = listen();
         if (value !== prevValue) {
           updateControlProp(groupName, label, type, value);
+          listener.prevValue = value;
         }
       });
       rafIdRef.current = requestAnimationFrame(loop);
