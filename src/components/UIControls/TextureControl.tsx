@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { memo, useCallback, useState } from "react";
 import ControlGrid from "./ControlGrid";
 import Switch from "@jinni-labs/ui/Switch";
 import Text from "@jinni-labs/ui/Text";
@@ -71,4 +71,4 @@ const TextureControl = ({
   );
 };
 
-export default TextureControl;
+export default memo(TextureControl);

@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { memo, useCallback } from "react";
 import ControlGrid from "./ControlGrid";
 import Text from "@jinni-labs/ui/Text";
 import Slider, { type SliderValueType } from "@jinni-labs/ui/Slider";
@@ -57,4 +57,4 @@ const RangeControl = ({
   );
 };
 
-export default RangeControl;
+export default memo(RangeControl);

@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { memo, useCallback } from "react";
 import ControlGrid from "./ControlGrid";
 import Checkbox from "@jinni-labs/ui/Checkbox";
 import Text from "@jinni-labs/ui/Text";
@@ -31,4 +31,4 @@ const CheckboxControl = ({
   );
 };
 
-export default CheckboxControl;
+export default memo(CheckboxControl);

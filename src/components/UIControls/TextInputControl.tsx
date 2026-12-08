@@ -1,8 +1,8 @@
+import { memo, useCallback } from "react";
 import ControlGrid from "./ControlGrid";
 import Input from "@jinni-labs/ui/Input";
 import Text from "@jinni-labs/ui/Text";
 import type { TextInputControlPropType } from "@/types/controlProps";
-import { useCallback } from "react";
 
 const TextInputControl = ({
   label,
@@ -32,4 +32,4 @@ const TextInputControl = ({
   );
 };
 
-export default TextInputControl;
+export default memo(TextInputControl);

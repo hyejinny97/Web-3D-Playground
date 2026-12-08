@@ -1,3 +1,4 @@
+import { memo, useCallback } from "react";
 import ControlGrid from "./ControlGrid";
 import ColorPicker, {
   type HSBObject,
@@ -5,7 +6,6 @@ import ColorPicker, {
 } from "@jinni-labs/ui/ColorPicker";
 import Text from "@jinni-labs/ui/Text";
 import type { ColorControlPropType } from "@/types/controlProps";
-import { useCallback } from "react";
 
 const ColorControl = ({ label, value, onChange }: ColorControlPropType) => {
   const onColorChange = useCallback(
@@ -30,4 +30,4 @@ const ColorControl = ({ label, value, onChange }: ColorControlPropType) => {
   );
 };
 
-export default ColorControl;
+export default memo(ColorControl);

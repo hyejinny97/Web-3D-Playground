@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import ControlGrid from "./ControlGrid";
 import Text from "@jinni-labs/ui/Text";
 import Box from "@jinni-labs/ui/Box";
@@ -61,4 +61,4 @@ const ImageViewControl = ({ label, imageUrl }: ImageViewControlPropType) => {
   );
 };
 
-export default ImageViewControl;
+export default memo(ImageViewControl);

@@ -1,3 +1,4 @@
+import { memo } from "react";
 import ControlGrid from "./ControlGrid";
 import Text from "@jinni-labs/ui/Text";
 import type { PlainTextControlPropType } from "@/types/controlProps";
@@ -15,4 +16,4 @@ const PlainTextControl = ({ label, content }: PlainTextControlPropType) => {
   );
 };
 
-export default PlainTextControl;
+export default memo(PlainTextControl);

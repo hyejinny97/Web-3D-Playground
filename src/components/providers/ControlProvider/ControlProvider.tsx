@@ -1,5 +1,5 @@
 import ControlContext from "@/contexts/ControlContext";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { ControlType } from "@/types/controls";
 import type { ControlPropType } from "@/types/controlProps";
 import type {
@@ -105,19 +105,18 @@ const ControlProvider = ({ children }: { children: React.ReactNode }) => {
     setListeners([]);
   }, []);
 
-  return (
-    <ControlContext
-      value={{
-        controls: controlProps,
-        add,
-        remove,
-        removeGroup,
-        clearAll,
-      }}
-    >
-      {children}
-    </ControlContext>
+  const value = useMemo(
+    () => ({
+      controls: controlProps,
+      add,
+      remove,
+      removeGroup,
+      clearAll,
+    }),
+    [controlProps, add, remove, removeGroup, clearAll],
   );
+
+  return <ControlContext value={value}>{children}</ControlContext>;
 };
 
 export default ControlProvider;

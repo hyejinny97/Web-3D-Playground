@@ -1,9 +1,9 @@
+import { memo, useCallback } from "react";
 import ControlGrid from "./ControlGrid";
 import Select from "@jinni-labs/ui/Select";
 import Option, { type OptionValueType } from "@jinni-labs/ui/Option";
 import Text from "@jinni-labs/ui/Text";
 import type { SelectControlPropType } from "@/types/controlProps";
-import { useCallback } from "react";
 
 const SelectControl = ({
   label,
@@ -39,4 +39,4 @@ const SelectControl = ({
   );
 };
 
-export default SelectControl;
+export default memo(SelectControl);
