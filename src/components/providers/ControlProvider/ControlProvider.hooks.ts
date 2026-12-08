@@ -34,6 +34,8 @@ export const useProcessor = (
         const prevInnerMap = nextOuterMap.get(groupName);
         const nextInnerMap = new Map(prevInnerMap);
         nextInnerMap.set(label, { ...prevControlProp, value });
+
+        nextOuterMap.set(groupName, nextInnerMap);
         return nextOuterMap;
       });
     },
