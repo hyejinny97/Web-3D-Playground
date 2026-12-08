@@ -1,14 +1,14 @@
 import { useState } from "react";
 import ControlGrid from "./ControlGrid";
-import type { ImageViewControlType } from "@/types/controls";
 import Text from "@jinni-labs/ui/Text";
 import Box from "@jinni-labs/ui/Box";
 import ButtonBase from "@jinni-labs/ui/ButtonBase";
 import Backdrop from "@jinni-labs/ui/Backdrop";
 import CancelIcon from "../icons/CancelIcon";
 import Image from "../Image";
+import type { ImageViewControlPropType } from "@/types/controlProps";
 
-const ImageViewControl = ({ label, imageUrl }: ImageViewControlType) => {
+const ImageViewControl = ({ label, imageUrl }: ImageViewControlPropType) => {
   const [open, setOpen] = useState<boolean>(false);
 
   const openImageViewer = () => {

@@ -1,9 +1,9 @@
+import { useCallback } from "react";
 import ControlGrid from "./ControlGrid";
 import Text from "@jinni-labs/ui/Text";
-import Slider from "@jinni-labs/ui/Slider";
-import NumberInput from "@jinni-labs/ui/NumberInput";
-import type { RangeControlType } from "@/types/controls";
-import { useState } from "react";
+import Slider, { type SliderValueType } from "@jinni-labs/ui/Slider";
+import NumberInput, { type ValueType } from "@jinni-labs/ui/NumberInput";
+import type { RangeControlPropType } from "@/types/controlProps";
 
 const RangeControl = ({
   label,
@@ -11,10 +11,24 @@ const RangeControl = ({
   max = 5,
   step = 1,
   marks = false,
-  initValue = min,
+  value,
   onChange,
-}: RangeControlType) => {
-  const [value, setValue] = useState<number>(initValue);
+}: RangeControlPropType) => {
+  const onSliderChange = useCallback(
+    (_: React.SyntheticEvent | Event, val: SliderValueType) => {
+      const newValue = val as number;
+      onChange(newValue);
+    },
+    [onChange],
+  );
+
+  const onNumberInputChange = useCallback(
+    (_: React.SyntheticEvent | Event, val: ValueType) => {
+      const newValue = val as number;
+      onChange(newValue);
+    },
+    [onChange],
+  );
 
   return (
     <ControlGrid>
@@ -23,11 +37,7 @@ const RangeControl = ({
       </Text>
       <Slider
         value={value}
-        onChange={(_, val) => {
-          const newValue = val as number;
-          setValue(newValue);
-          onChange?.(newValue);
-        }}
+        onChange={onSliderChange}
         min={min}
         max={max}
         step={step}
@@ -37,11 +47,7 @@ const RangeControl = ({
       <NumberInput
         className="min-w-full! w-full! [&_input]:px-2.5!"
         value={value}
-        onChange={(_, val) => {
-          const newValue = val as number;
-          setValue(newValue);
-          onChange?.(newValue);
-        }}
+        onChange={onNumberInputChange}
         min={min}
         max={max}
         step={step}

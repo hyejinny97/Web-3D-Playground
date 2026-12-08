@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import ControlGrid from "./ControlGrid";
-import type { TextureControlType } from "@/types/controls";
 import Switch from "@jinni-labs/ui/Switch";
 import Text from "@jinni-labs/ui/Text";
 import Box from "@jinni-labs/ui/Box";
@@ -8,14 +7,14 @@ import ButtonBase from "@jinni-labs/ui/ButtonBase";
 import Backdrop from "@jinni-labs/ui/Backdrop";
 import CancelIcon from "../icons/CancelIcon";
 import Image from "../Image";
+import type { TextureControlPropType } from "@/types/controlProps";
 
 const TextureControl = ({
   label,
   imageUrl,
-  initChecked,
+  value,
   onChange,
-}: TextureControlType) => {
-  const [checked, setChecked] = useState<boolean>(initChecked ?? false);
+}: TextureControlPropType) => {
   const [open, setOpen] = useState<boolean>(false);
 
   const openImageViewer = () => {
@@ -24,6 +23,12 @@ const TextureControl = ({
   const closeImageViewer = () => {
     setOpen(false);
   };
+  const onSwitchChange = useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      onChange(event.target.checked);
+    },
+    [onChange],
+  );
 
   return (
     <>
@@ -42,12 +47,8 @@ const TextureControl = ({
         </ButtonBase>
         <Switch
           className="col-span-1 justify-self-center"
-          checked={checked}
-          onChange={(e) => {
-            const { checked } = e.target;
-            setChecked(checked);
-            onChange?.(checked);
-          }}
+          checked={value}
+          onChange={onSwitchChange}
         />
       </ControlGrid>
       {open && (

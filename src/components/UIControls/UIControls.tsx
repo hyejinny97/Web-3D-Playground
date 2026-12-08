@@ -6,7 +6,6 @@ import AccordionSummary from "@jinni-labs/ui/AccordionSummary";
 import AccordionDetails from "@jinni-labs/ui/AccordionDetails";
 import List from "@jinni-labs/ui/List";
 import ListItem from "@jinni-labs/ui/ListItem";
-import type { ControlType } from "@/types/controls";
 import RangeControl from "./RangeControl";
 import CheckboxControl from "./CheckboxControl";
 import PlainTextControl from "./PlainTextControl";
@@ -15,11 +14,12 @@ import SelectControl from "./SelectControl";
 import ColorControl from "./ColorControl";
 import TextureControl from "./TextureControl";
 import ImageViewControl from "./ImageViewControl";
+import type { ControlPropType } from "@/types/controlProps";
 
 const UIControls = (props: BoxProps) => {
   const { controls } = useControl();
 
-  const getControlByType = (control: ControlType) => {
+  const getControlByType = (control: ControlPropType) => {
     switch (control.type) {
       case "range":
         return <RangeControl {...control} />;
@@ -50,16 +50,16 @@ const UIControls = (props: BoxProps) => {
       {...props}
     >
       <Accordion className="min-w-75 w-75 max-h-[80vh] overflow-y-auto">
-        {[...controls].map(([groupName, controls]) => (
+        {[...controls].map(([groupName, controlProps]) => (
           <AccordionItem key={groupName} defaultExpanded>
             <AccordionSummary className="typo-title-small p-2!">
               {groupName}
             </AccordionSummary>
             <AccordionDetails className="p-0!">
               <List className="p-0!">
-                {controls.map((control) => (
-                  <ListItem key={control.label} className="p-1!">
-                    {getControlByType(control)}
+                {[...controlProps].map(([label, controlProp]) => (
+                  <ListItem key={label} className="p-1!">
+                    {getControlByType(controlProp)}
                   </ListItem>
                 ))}
               </List>
