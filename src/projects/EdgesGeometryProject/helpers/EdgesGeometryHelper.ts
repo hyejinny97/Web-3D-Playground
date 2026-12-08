@@ -54,7 +54,7 @@ class EdgesGeometryHelper implements EdgesGeometryHelperType {
           value: option,
         })),
         initValue: this._args.geometry,
-        onChange: (value) => {
+        update: (value) => {
           const newValue = value as GeometryOptions;
 
           const prevHelper = this.geometryOptionHelpers[this._args.geometry];
@@ -74,7 +74,7 @@ class EdgesGeometryHelper implements EdgesGeometryHelperType {
         max: 100,
         step: 1,
         initValue: this._args.thresholdAngle,
-        onChange: (value) => {
+        update: (value) => {
           this._args.thresholdAngle = value;
           update();
         },

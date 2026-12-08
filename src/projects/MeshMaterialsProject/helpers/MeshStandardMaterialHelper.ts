@@ -70,7 +70,7 @@ class MeshStandardMaterialHelper implements MeshStandardMaterialHelperType {
         type: "color",
         label: "color",
         initValue: `#${this._args.color.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.color = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -80,8 +80,8 @@ class MeshStandardMaterialHelper implements MeshStandardMaterialHelperType {
       {
         type: "checkbox",
         label: "fog",
-        initChecked: this._args.fog,
-        onChange: (value) => {
+        initValue: this._args.fog,
+        update: (value) => {
           this._args.fog = value;
           this.update({ fog: this._args.fog });
         },
@@ -89,8 +89,8 @@ class MeshStandardMaterialHelper implements MeshStandardMaterialHelperType {
       {
         type: "checkbox",
         label: "wireframe",
-        initChecked: this._args.wireframe,
-        onChange: (value) => {
+        initValue: this._args.wireframe,
+        update: (value) => {
           this._args.wireframe = value;
           this.update({ wireframe: this._args.wireframe });
         },
@@ -99,7 +99,7 @@ class MeshStandardMaterialHelper implements MeshStandardMaterialHelperType {
         type: "color",
         label: "emissive",
         initValue: `#${this._args.emissive.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.emissive = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -113,7 +113,7 @@ class MeshStandardMaterialHelper implements MeshStandardMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.emissiveIntensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.emissiveIntensity = value;
           this.update({ emissiveIntensity: this._args.emissiveIntensity });
         },
@@ -125,7 +125,7 @@ class MeshStandardMaterialHelper implements MeshStandardMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.metalness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.metalness = value;
           this.update({ metalness: this._args.metalness });
         },
@@ -137,7 +137,7 @@ class MeshStandardMaterialHelper implements MeshStandardMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.roughness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.roughness = value;
           this.update({ roughness: this._args.roughness });
         },

@@ -60,7 +60,7 @@ class OrthographicCameraService implements OrthographicCameraServiceType {
         max: 10,
         step: 0.1,
         initValue: DEFAULT_OPTIONS.near,
-        onChange: (value) => this.updateCamera({ option: "near", value }),
+        update: (value) => this.updateCamera({ option: "near", value }),
       },
       {
         type: "range",
@@ -69,7 +69,7 @@ class OrthographicCameraService implements OrthographicCameraServiceType {
         max: 100,
         step: 1,
         initValue: DEFAULT_OPTIONS.far,
-        onChange: (value) => this.updateCamera({ option: "far", value }),
+        update: (value) => this.updateCamera({ option: "far", value }),
       },
       {
         type: "range",
@@ -78,7 +78,7 @@ class OrthographicCameraService implements OrthographicCameraServiceType {
         max: 3,
         step: 0.1,
         initValue: DEFAULT_OPTIONS.zoom,
-        onChange: (value) => this.updateCamera({ option: "zoom", value }),
+        update: (value) => this.updateCamera({ option: "zoom", value }),
       },
     ]);
   }

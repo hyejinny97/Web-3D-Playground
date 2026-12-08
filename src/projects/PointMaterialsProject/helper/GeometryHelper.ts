@@ -61,7 +61,7 @@ class GeometryHelper implements GeometryHelperType {
           value: shape,
         })),
         initValue: this._args.shape,
-        onChange: (value) => {
+        update: (value) => {
           const shapeValue = value as GeometryShapeType;
           this._args.shape = shapeValue;
           update();

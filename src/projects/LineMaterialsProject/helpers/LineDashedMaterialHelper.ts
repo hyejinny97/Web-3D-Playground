@@ -58,7 +58,7 @@ class LineDashedMaterialHelper implements LineDashedMaterialHelperType {
         type: "color",
         label: "color",
         initValue: `#${this._args.color.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.color = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -68,8 +68,8 @@ class LineDashedMaterialHelper implements LineDashedMaterialHelperType {
       {
         type: "checkbox",
         label: "fog",
-        initChecked: this._args.fog,
-        onChange: (value) => {
+        initValue: this._args.fog,
+        update: (value) => {
           this._args.fog = value;
           this.update({ fog: this._args.fog });
         },
@@ -81,7 +81,7 @@ class LineDashedMaterialHelper implements LineDashedMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.scale,
-        onChange: (value) => {
+        update: (value) => {
           this._args.scale = value;
           this.update({ scale: this._args.scale });
         },
@@ -93,7 +93,7 @@ class LineDashedMaterialHelper implements LineDashedMaterialHelperType {
         max: 10,
         step: 1,
         initValue: this._args.dashSize,
-        onChange: (value) => {
+        update: (value) => {
           this._args.dashSize = value;
           this.update({ dashSize: this._args.dashSize });
         },
@@ -105,7 +105,7 @@ class LineDashedMaterialHelper implements LineDashedMaterialHelperType {
         max: 10,
         step: 1,
         initValue: this._args.gapSize,
-        onChange: (value) => {
+        update: (value) => {
           this._args.gapSize = value;
           this.update({ gapSize: this._args.gapSize });
         },

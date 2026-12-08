@@ -39,7 +39,7 @@ class RingGeometryHelper implements GeometryHelper {
         step: 0.5,
         marks: true,
         initValue: this.args.innerRadius,
-        onChange: (value) => {
+        update: (value) => {
           this.args.innerRadius = value;
           update();
         },
@@ -52,7 +52,7 @@ class RingGeometryHelper implements GeometryHelper {
         step: 0.5,
         marks: true,
         initValue: this.args.outerRadius,
-        onChange: (value) => {
+        update: (value) => {
           this.args.outerRadius = value;
           update();
         },
@@ -64,7 +64,7 @@ class RingGeometryHelper implements GeometryHelper {
         max: 50,
         step: 1,
         initValue: this.args.thetaSegments,
-        onChange: (value) => {
+        update: (value) => {
           this.args.thetaSegments = value;
           update();
         },
@@ -76,7 +76,7 @@ class RingGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this.args.phiSegments,
-        onChange: (value) => {
+        update: (value) => {
           this.args.phiSegments = value;
           update();
         },
@@ -88,7 +88,7 @@ class RingGeometryHelper implements GeometryHelper {
         max: 360,
         step: 10,
         initValue: THREE.MathUtils.radToDeg(this.args.thetaStart),
-        onChange: (value) => {
+        update: (value) => {
           this.args.thetaStart = THREE.MathUtils.degToRad(value);
           update();
         },
@@ -100,7 +100,7 @@ class RingGeometryHelper implements GeometryHelper {
         max: 360,
         step: 10,
         initValue: THREE.MathUtils.radToDeg(this.args.thetaLength),
-        onChange: (value) => {
+        update: (value) => {
           this.args.thetaLength = THREE.MathUtils.degToRad(value);
           update();
         },

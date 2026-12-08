@@ -33,8 +33,8 @@ class MaterialHelper implements MaterialHelperType {
       {
         type: "checkbox",
         label: "transparent",
-        initChecked: this._args.transparent,
-        onChange: (value) => {
+        initValue: this._args.transparent,
+        update: (value) => {
           this._args.transparent = value;
           update({ transparent: this._args.transparent });
         },
@@ -46,7 +46,7 @@ class MaterialHelper implements MaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.opacity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.opacity = value;
           update({ opacity: this._args.opacity });
         },
@@ -58,7 +58,7 @@ class MaterialHelper implements MaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.alphaTest,
-        onChange: (value) => {
+        update: (value) => {
           this._args.alphaTest = value;
           update({ alphaTest: this._args.alphaTest });
         },
@@ -71,7 +71,7 @@ class MaterialHelper implements MaterialHelperType {
           value: value,
         })),
         initValue: this._args.side,
-        onChange: (value) => {
+        update: (value) => {
           this._args.side = value as SideType;
           update({ side: this._args.side });
         },
@@ -79,8 +79,8 @@ class MaterialHelper implements MaterialHelperType {
       {
         type: "checkbox",
         label: "visible",
-        initChecked: this._args.visible,
-        onChange: (value) => {
+        initValue: this._args.visible,
+        update: (value) => {
           this._args.visible = value;
           update({ visible: this._args.visible });
         },

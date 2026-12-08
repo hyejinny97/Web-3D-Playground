@@ -265,8 +265,8 @@ class SolarSystemHelper implements SolarSystemHelperType {
       {
         type: "checkbox",
         label: "showAxis",
-        initChecked: this._args.showAxis,
-        onChange: (value) => {
+        initValue: this._args.showAxis,
+        update: (value) => {
           this._args.showAxis = value;
           this.axesGroup.forEach((axes) => {
             axes.visible = this._args.showAxis;
@@ -276,8 +276,8 @@ class SolarSystemHelper implements SolarSystemHelperType {
       {
         type: "checkbox",
         label: "showOrbit",
-        initChecked: this._args.showOrbit,
-        onChange: (value) => {
+        initValue: this._args.showOrbit,
+        update: (value) => {
           this._args.showOrbit = value;
           this.orbitGroup.forEach((orbit) => {
             orbit.visible = this._args.showOrbit;

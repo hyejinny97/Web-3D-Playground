@@ -104,7 +104,7 @@ class TubeGeometryHelper implements GeometryHelper {
         label: "path",
         options: PATHS.map((path) => ({ label: path, value: path })),
         initValue: this._args.path,
-        onChange: (value) => {
+        update: (value) => {
           this._args.path = value as PathType;
           update(true);
         },
@@ -116,7 +116,7 @@ class TubeGeometryHelper implements GeometryHelper {
         max: 100,
         step: 1,
         initValue: this._args.tubularSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.tubularSegments = value;
           update();
         },
@@ -128,7 +128,7 @@ class TubeGeometryHelper implements GeometryHelper {
         max: 2,
         step: 0.1,
         initValue: this._args.radius,
-        onChange: (value) => {
+        update: (value) => {
           this._args.radius = value;
           update();
         },
@@ -140,7 +140,7 @@ class TubeGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.radialSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.radialSegments = value;
           update();
         },
@@ -148,8 +148,8 @@ class TubeGeometryHelper implements GeometryHelper {
       {
         type: "checkbox",
         label: "closed",
-        initChecked: this._args.closed,
-        onChange: (value) => {
+        initValue: this._args.closed,
+        update: (value) => {
           this._args.closed = value;
           update();
         },

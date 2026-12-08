@@ -123,8 +123,8 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         type: "texture",
         label: "alphaMap",
         imageUrl: GLASS_TEXTURES.alphaMap.url,
-        initChecked: this._args.alphaMap,
-        onChange: (value) => {
+        initValue: this._args.alphaMap,
+        update: (value) => {
           this._args.alphaMap = value;
           this.update({
             alphaMap: this._args.alphaMap ? this.textures.alphaMap : null,
@@ -135,8 +135,8 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         type: "texture",
         label: "aoMap",
         imageUrl: GLASS_TEXTURES.aoMap.url,
-        initChecked: this._args.aoMap,
-        onChange: (value) => {
+        initValue: this._args.aoMap,
+        update: (value) => {
           this._args.aoMap = value;
           this.update({ aoMap: this._args.aoMap ? this.textures.aoMap : null });
         },
@@ -149,7 +149,7 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         step: 1,
         marks: true,
         initValue: this._args.aoMapIntensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.aoMapIntensity = value;
           this.update({ aoMapIntensity: this._args.aoMapIntensity });
         },
@@ -158,8 +158,8 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         type: "texture",
         label: "displacementMap",
         imageUrl: GLASS_TEXTURES.displacementMap.url,
-        initChecked: this._args.displacementMap,
-        onChange: (value) => {
+        initValue: this._args.displacementMap,
+        update: (value) => {
           this._args.displacementMap = value;
           this.update({
             displacementMap: this._args.displacementMap
@@ -175,7 +175,7 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.displacementBias,
-        onChange: (value) => {
+        update: (value) => {
           this._args.displacementBias = value;
           this.update({ displacementBias: this._args.displacementBias });
         },
@@ -187,7 +187,7 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.displacementScale,
-        onChange: (value) => {
+        update: (value) => {
           this._args.displacementScale = value;
           this.update({ displacementScale: this._args.displacementScale });
         },
@@ -196,8 +196,8 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         type: "texture",
         label: "map",
         imageUrl: GLASS_TEXTURES.map.url,
-        initChecked: this._args.map,
-        onChange: (value) => {
+        initValue: this._args.map,
+        update: (value) => {
           this._args.map = value;
           this.update({
             map: this._args.map ? this.textures.map : null,
@@ -208,8 +208,8 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         type: "texture",
         label: "normalMap",
         imageUrl: GLASS_TEXTURES.normalMap.url,
-        initChecked: this._args.normalMap,
-        onChange: (value) => {
+        initValue: this._args.normalMap,
+        update: (value) => {
           this._args.normalMap = value;
           this.update({
             normalMap: this._args.normalMap ? this.textures.normalMap : null,
@@ -220,8 +220,8 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         type: "texture",
         label: "metalnessMap",
         imageUrl: GLASS_TEXTURES.metalnessMap.url,
-        initChecked: this._args.metalnessMap,
-        onChange: (value) => {
+        initValue: this._args.metalnessMap,
+        update: (value) => {
           this._args.metalnessMap = value;
           this.update({
             metalnessMap: this._args.metalnessMap
@@ -238,7 +238,7 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.metalness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.metalness = value;
           this.update({ metalness: this._args.metalness });
         },
@@ -247,8 +247,8 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         type: "texture",
         label: "roughnessMap",
         imageUrl: GLASS_TEXTURES.roughnessMap.url,
-        initChecked: this._args.roughnessMap,
-        onChange: (value) => {
+        initValue: this._args.roughnessMap,
+        update: (value) => {
           this._args.roughnessMap = value;
           this.update({
             roughnessMap: this._args.roughnessMap
@@ -265,7 +265,7 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.roughness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.roughness = value;
           this.update({ roughness: this._args.roughness });
         },
@@ -274,8 +274,8 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         type: "texture",
         label: "transmissionMap",
         imageUrl: GLASS_TEXTURES.transmissionMap.url,
-        initChecked: this._args.transmissionMap,
-        onChange: (value) => {
+        initValue: this._args.transmissionMap,
+        update: (value) => {
           this._args.transmissionMap = value;
           this.update({
             transmissionMap: this._args.transmissionMap
@@ -292,7 +292,7 @@ class GlassMaterialHelper implements GlassMaterialHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.transmission,
-        onChange: (value) => {
+        update: (value) => {
           this._args.transmission = value;
           this.update({ transmission: this._args.transmission });
         },

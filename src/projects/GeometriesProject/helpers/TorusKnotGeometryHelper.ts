@@ -39,7 +39,7 @@ class TorusKnotGeometryHelper implements GeometryHelper {
         step: 0.5,
         marks: true,
         initValue: this.args.radius,
-        onChange: (value) => {
+        update: (value) => {
           this.args.radius = value;
           update();
         },
@@ -52,7 +52,7 @@ class TorusKnotGeometryHelper implements GeometryHelper {
         step: 0.1,
         marks: true,
         initValue: this.args.tube,
-        onChange: (value) => {
+        update: (value) => {
           this.args.tube = value;
           update();
         },
@@ -64,7 +64,7 @@ class TorusKnotGeometryHelper implements GeometryHelper {
         max: 70,
         step: 1,
         initValue: this.args.tubularSegments,
-        onChange: (value) => {
+        update: (value) => {
           this.args.tubularSegments = value;
           update();
         },
@@ -76,7 +76,7 @@ class TorusKnotGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this.args.radialSegments,
-        onChange: (value) => {
+        update: (value) => {
           this.args.radialSegments = value;
           update();
         },
@@ -88,7 +88,7 @@ class TorusKnotGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this.args.p,
-        onChange: (value) => {
+        update: (value) => {
           this.args.p = value;
           update();
         },
@@ -100,7 +100,7 @@ class TorusKnotGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this.args.q,
-        onChange: (value) => {
+        update: (value) => {
           this.args.q = value;
           update();
         },

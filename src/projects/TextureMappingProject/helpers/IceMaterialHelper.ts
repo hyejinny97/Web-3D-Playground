@@ -106,8 +106,8 @@ class IceMaterialHelper implements IceMaterialHelperType {
         type: "texture",
         label: "aoMap",
         imageUrl: ICE_TEXTURES.aoMap.url,
-        initChecked: this._args.aoMap,
-        onChange: (value) => {
+        initValue: this._args.aoMap,
+        update: (value) => {
           this._args.aoMap = value;
           this.update({ aoMap: this._args.aoMap ? this.textures.aoMap : null });
         },
@@ -120,7 +120,7 @@ class IceMaterialHelper implements IceMaterialHelperType {
         step: 1,
         marks: true,
         initValue: this._args.aoMapIntensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.aoMapIntensity = value;
           this.update({ aoMapIntensity: this._args.aoMapIntensity });
         },
@@ -129,8 +129,8 @@ class IceMaterialHelper implements IceMaterialHelperType {
         type: "texture",
         label: "displacementMap",
         imageUrl: ICE_TEXTURES.displacementMap.url,
-        initChecked: this._args.displacementMap,
-        onChange: (value) => {
+        initValue: this._args.displacementMap,
+        update: (value) => {
           this._args.displacementMap = value;
           this.update({
             displacementMap: this._args.displacementMap
@@ -146,7 +146,7 @@ class IceMaterialHelper implements IceMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.displacementBias,
-        onChange: (value) => {
+        update: (value) => {
           this._args.displacementBias = value;
           this.update({ displacementBias: this._args.displacementBias });
         },
@@ -158,7 +158,7 @@ class IceMaterialHelper implements IceMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.displacementScale,
-        onChange: (value) => {
+        update: (value) => {
           this._args.displacementScale = value;
           this.update({ displacementScale: this._args.displacementScale });
         },
@@ -167,8 +167,8 @@ class IceMaterialHelper implements IceMaterialHelperType {
         type: "texture",
         label: "map",
         imageUrl: ICE_TEXTURES.map.url,
-        initChecked: this._args.map,
-        onChange: (value) => {
+        initValue: this._args.map,
+        update: (value) => {
           this._args.map = value;
           this.update({
             map: this._args.map ? this.textures.map : null,
@@ -179,8 +179,8 @@ class IceMaterialHelper implements IceMaterialHelperType {
         type: "texture",
         label: "normalMap",
         imageUrl: ICE_TEXTURES.normalMap.url,
-        initChecked: this._args.normalMap,
-        onChange: (value) => {
+        initValue: this._args.normalMap,
+        update: (value) => {
           this._args.normalMap = value;
           this.update({
             normalMap: this._args.normalMap ? this.textures.normalMap : null,
@@ -191,8 +191,8 @@ class IceMaterialHelper implements IceMaterialHelperType {
         type: "texture",
         label: "specularMap",
         imageUrl: ICE_TEXTURES.specularMap.url,
-        initChecked: this._args.specularMap,
-        onChange: (value) => {
+        initValue: this._args.specularMap,
+        update: (value) => {
           this._args.specularMap = value;
           this.update({
             specularMap: this._args.specularMap
@@ -205,7 +205,7 @@ class IceMaterialHelper implements IceMaterialHelperType {
         type: "color",
         label: "specular",
         initValue: `#${this._args.specular.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.specular = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -219,7 +219,7 @@ class IceMaterialHelper implements IceMaterialHelperType {
         max: 100,
         step: 1,
         initValue: this._args.shininess,
-        onChange: (value) => {
+        update: (value) => {
           this._args.shininess = value;
           this.update({ shininess: this._args.shininess });
         },

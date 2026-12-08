@@ -114,8 +114,8 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         type: "texture",
         label: "aoMap",
         imageUrl: FABRIC_TEXTURES.aoMap.url,
-        initChecked: this._args.aoMap,
-        onChange: (value) => {
+        initValue: this._args.aoMap,
+        update: (value) => {
           this._args.aoMap = value;
           this.update({ aoMap: this._args.aoMap ? this.textures.aoMap : null });
         },
@@ -128,7 +128,7 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         step: 1,
         marks: true,
         initValue: this._args.aoMapIntensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.aoMapIntensity = value;
           this.update({ aoMapIntensity: this._args.aoMapIntensity });
         },
@@ -137,8 +137,8 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         type: "texture",
         label: "displacementMap",
         imageUrl: FABRIC_TEXTURES.displacementMap.url,
-        initChecked: this._args.displacementMap,
-        onChange: (value) => {
+        initValue: this._args.displacementMap,
+        update: (value) => {
           this._args.displacementMap = value;
           this.update({
             displacementMap: this._args.displacementMap
@@ -154,7 +154,7 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.displacementBias,
-        onChange: (value) => {
+        update: (value) => {
           this._args.displacementBias = value;
           this.update({ displacementBias: this._args.displacementBias });
         },
@@ -166,7 +166,7 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.displacementScale,
-        onChange: (value) => {
+        update: (value) => {
           this._args.displacementScale = value;
           this.update({ displacementScale: this._args.displacementScale });
         },
@@ -175,8 +175,8 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         type: "texture",
         label: "map",
         imageUrl: FABRIC_TEXTURES.map.url,
-        initChecked: this._args.map,
-        onChange: (value) => {
+        initValue: this._args.map,
+        update: (value) => {
           this._args.map = value;
           this.update({
             map: this._args.map ? this.textures.map : null,
@@ -187,8 +187,8 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         type: "texture",
         label: "normalMap",
         imageUrl: FABRIC_TEXTURES.normalMap.url,
-        initChecked: this._args.normalMap,
-        onChange: (value) => {
+        initValue: this._args.normalMap,
+        update: (value) => {
           this._args.normalMap = value;
           this.update({
             normalMap: this._args.normalMap ? this.textures.normalMap : null,
@@ -199,8 +199,8 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         type: "texture",
         label: "metalnessMap",
         imageUrl: FABRIC_TEXTURES.metalnessMap.url,
-        initChecked: this._args.metalnessMap,
-        onChange: (value) => {
+        initValue: this._args.metalnessMap,
+        update: (value) => {
           this._args.metalnessMap = value;
           this.update({
             metalnessMap: this._args.metalnessMap
@@ -217,7 +217,7 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.metalness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.metalness = value;
           this.update({ metalness: this._args.metalness });
         },
@@ -226,8 +226,8 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         type: "texture",
         label: "roughnessMap",
         imageUrl: FABRIC_TEXTURES.roughnessMap.url,
-        initChecked: this._args.roughnessMap,
-        onChange: (value) => {
+        initValue: this._args.roughnessMap,
+        update: (value) => {
           this._args.roughnessMap = value;
           this.update({
             roughnessMap: this._args.roughnessMap
@@ -244,7 +244,7 @@ class FabricMaterialHelper implements FabricMaterialHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.roughness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.roughness = value;
           this.update({ roughness: this._args.roughness });
         },

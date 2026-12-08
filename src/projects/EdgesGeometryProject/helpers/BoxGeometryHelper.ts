@@ -49,7 +49,7 @@ class BoxGeometryHelper implements GeometryHelperType {
         step: 0.5,
         marks: true,
         initValue: this._args.width,
-        onChange: (value) => {
+        update: (value) => {
           this._args.width = value;
           update();
         },
@@ -62,7 +62,7 @@ class BoxGeometryHelper implements GeometryHelperType {
         step: 0.5,
         marks: true,
         initValue: this._args.height,
-        onChange: (value) => {
+        update: (value) => {
           this._args.height = value;
           update();
         },
@@ -75,7 +75,7 @@ class BoxGeometryHelper implements GeometryHelperType {
         step: 0.5,
         marks: true,
         initValue: this._args.depth,
-        onChange: (value) => {
+        update: (value) => {
           this._args.depth = value;
           update();
         },
@@ -88,7 +88,7 @@ class BoxGeometryHelper implements GeometryHelperType {
         step: 1,
         marks: true,
         initValue: this._args.widthSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.widthSegments = value;
           update();
         },
@@ -101,7 +101,7 @@ class BoxGeometryHelper implements GeometryHelperType {
         step: 1,
         marks: true,
         initValue: this._args.heightSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.heightSegments = value;
           update();
         },
@@ -114,7 +114,7 @@ class BoxGeometryHelper implements GeometryHelperType {
         step: 1,
         marks: true,
         initValue: this._args.depthSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.depthSegments = value;
           update();
         },

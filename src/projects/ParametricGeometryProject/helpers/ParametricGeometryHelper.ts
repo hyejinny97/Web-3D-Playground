@@ -149,7 +149,7 @@ class ParametricGeometryHelper implements GeometryHelper {
         label: "func",
         options: FUNCS.map((func) => ({ label: func, value: func })),
         initValue: this._args.func,
-        onChange: (value) => {
+        update: (value) => {
           this._args.func = value as FuncsType;
           update(true);
         },
@@ -161,7 +161,7 @@ class ParametricGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.slices,
-        onChange: (value) => {
+        update: (value) => {
           this._args.slices = value;
           update();
         },
@@ -173,7 +173,7 @@ class ParametricGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.stacks,
-        onChange: (value) => {
+        update: (value) => {
           this._args.stacks = value;
           update();
         },

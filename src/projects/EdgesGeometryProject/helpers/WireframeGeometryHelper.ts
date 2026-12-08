@@ -53,7 +53,7 @@ class WireframeGeometryHelper implements WireframeGeometryHelperType {
           value: option,
         })),
         initValue: this._args.geometry,
-        onChange: (value) => {
+        update: (value) => {
           const newValue = value as GeometryOptions;
 
           const prevHelper = this.geometryOptionHelpers[this._args.geometry];

@@ -56,8 +56,8 @@ class MeshDepthMaterialHelper implements MeshDepthMaterialHelperType {
       {
         type: "checkbox",
         label: "wireframe",
-        initChecked: this._args.wireframe,
-        onChange: (value) => {
+        initValue: this._args.wireframe,
+        update: (value) => {
           this._args.wireframe = value;
           this.update({ wireframe: this._args.wireframe });
         },
@@ -70,7 +70,7 @@ class MeshDepthMaterialHelper implements MeshDepthMaterialHelperType {
           value: value,
         })),
         initValue: this._args.depthPacking,
-        onChange: (value) => {
+        update: (value) => {
           this._args.depthPacking = value as DepthPackingType;
           this.update({ depthPacking: this._args.depthPacking });
         },
