@@ -1,8 +1,9 @@
+import { memo } from "react";
 import ControlGrid from "./ControlGrid";
-import type { PlainTextControlType } from "@/types/controls";
 import Text from "@jinni-labs/ui/Text";
+import type { PlainTextControlPropType } from "@/types/controlProps";
 
-const PlainTextControl = ({ label, content }: PlainTextControlType) => {
+const PlainTextControl = ({ label, content }: PlainTextControlPropType) => {
   return (
     <ControlGrid>
       <Text className="typo-label-medium wrap-break-word select-none">
@@ -15,4 +16,4 @@ const PlainTextControl = ({ label, content }: PlainTextControlType) => {
   );
 };
 
-export default PlainTextControl;
+export default memo(PlainTextControl);

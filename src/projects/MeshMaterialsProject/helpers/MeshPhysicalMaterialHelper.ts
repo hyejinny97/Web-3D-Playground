@@ -81,7 +81,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         type: "color",
         label: "color",
         initValue: `#${this._args.color.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.color = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -91,8 +91,8 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
       {
         type: "checkbox",
         label: "fog",
-        initChecked: this._args.fog,
-        onChange: (value) => {
+        initValue: this._args.fog,
+        update: (value) => {
           this._args.fog = value;
           this.update({ fog: this._args.fog });
         },
@@ -100,8 +100,8 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
       {
         type: "checkbox",
         label: "wireframe",
-        initChecked: this._args.wireframe,
-        onChange: (value) => {
+        initValue: this._args.wireframe,
+        update: (value) => {
           this._args.wireframe = value;
           this.update({ wireframe: this._args.wireframe });
         },
@@ -110,7 +110,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         type: "color",
         label: "emissive",
         initValue: `#${this._args.emissive.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.emissive = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -124,7 +124,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.emissiveIntensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.emissiveIntensity = value;
           this.update({ emissiveIntensity: this._args.emissiveIntensity });
         },
@@ -136,7 +136,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.metalness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.metalness = value;
           this.update({ metalness: this._args.metalness });
         },
@@ -148,7 +148,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.roughness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.roughness = value;
           this.update({ roughness: this._args.roughness });
         },
@@ -160,7 +160,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 2.333,
         step: 0.1,
         initValue: this._args.ior,
-        onChange: (value) => {
+        update: (value) => {
           this._args.ior = value;
           this.update({ ior: this._args.ior });
         },
@@ -172,7 +172,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.reflectivity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.reflectivity = value;
           this.update({ reflectivity: this._args.reflectivity });
         },
@@ -181,7 +181,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         type: "color",
         label: "specularColor",
         initValue: `#${this._args.specularColor.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.specularColor = new THREE.Color().setStyle(
@@ -197,7 +197,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.specularIntensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.specularIntensity = value;
           this.update({ specularIntensity: this._args.specularIntensity });
         },
@@ -209,7 +209,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.iridescence,
-        onChange: (value) => {
+        update: (value) => {
           this._args.iridescence = value;
           this.update({ iridescence: this._args.iridescence });
         },
@@ -221,7 +221,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 2.333,
         step: 0.1,
         initValue: this._args.iridescenceIOR,
-        onChange: (value) => {
+        update: (value) => {
           this._args.iridescenceIOR = value;
           this.update({ iridescenceIOR: this._args.iridescenceIOR });
         },
@@ -230,7 +230,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         type: "color",
         label: "sheenColor",
         initValue: `#${this._args.sheenColor.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.sheenColor = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -244,7 +244,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.sheen,
-        onChange: (value) => {
+        update: (value) => {
           this._args.sheen = value;
           this.update({ sheen: this._args.sheen });
         },
@@ -256,7 +256,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.sheenRoughness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.sheenRoughness = value;
           this.update({ sheenRoughness: this._args.sheenRoughness });
         },
@@ -268,7 +268,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.clearcoat,
-        onChange: (value) => {
+        update: (value) => {
           this._args.clearcoat = value;
           this.update({ clearcoat: this._args.clearcoat });
         },
@@ -280,7 +280,7 @@ class MeshPhysicalMaterialHelper implements MeshPhysicalMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.clearcoatRoughness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.clearcoatRoughness = value;
           this.update({ clearcoatRoughness: this._args.clearcoatRoughness });
         },

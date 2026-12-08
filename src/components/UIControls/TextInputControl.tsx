@@ -1,13 +1,21 @@
+import { memo, useCallback } from "react";
 import ControlGrid from "./ControlGrid";
-import type { TextInputControlType } from "@/types/controls";
 import Input from "@jinni-labs/ui/Input";
 import Text from "@jinni-labs/ui/Text";
+import type { TextInputControlPropType } from "@/types/controlProps";
 
 const TextInputControl = ({
   label,
-  initValue,
+  value,
   onChange,
-}: TextInputControlType) => {
+}: TextInputControlPropType) => {
+  const onInputChange = useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      onChange(event.target.value);
+    },
+    [onChange],
+  );
+
   return (
     <ControlGrid>
       <Text className="typo-label-medium wrap-break-word select-none">
@@ -16,14 +24,12 @@ const TextInputControl = ({
       <Input
         className="col-span-2 min-w-0! w-full!"
         type="text"
-        defaultValue={initValue}
-        onChange={(e) => {
-          onChange?.(e.target.value);
-        }}
+        defaultValue={value}
+        onChange={onInputChange}
         size="sm"
       />
     </ControlGrid>
   );
 };
 
-export default TextInputControl;
+export default memo(TextInputControl);

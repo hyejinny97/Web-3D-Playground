@@ -87,7 +87,7 @@ class PointMaterialHelper implements PointMaterialHelperType {
         type: "color",
         label: "color",
         initValue: `#${this._args.color.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.color = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -97,8 +97,8 @@ class PointMaterialHelper implements PointMaterialHelperType {
       {
         type: "checkbox",
         label: "fog",
-        initChecked: this._args.fog,
-        onChange: (value) => {
+        initValue: this._args.fog,
+        update: (value) => {
           this._args.fog = value;
           this.update({ fog: this._args.fog });
         },
@@ -110,7 +110,7 @@ class PointMaterialHelper implements PointMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.size,
-        onChange: (value) => {
+        update: (value) => {
           this._args.size = value;
           this.update({ size: this._args.size });
         },
@@ -118,8 +118,8 @@ class PointMaterialHelper implements PointMaterialHelperType {
       {
         type: "checkbox",
         label: "sizeAttenuation",
-        initChecked: this._args.sizeAttenuation,
-        onChange: (value) => {
+        initValue: this._args.sizeAttenuation,
+        update: (value) => {
           this._args.sizeAttenuation = value;
           this.update({ sizeAttenuation: this._args.sizeAttenuation });
         },
@@ -132,7 +132,7 @@ class PointMaterialHelper implements PointMaterialHelperType {
           value: name,
         })),
         initValue: this._args.map,
-        onChange: (value) => {
+        update: (value) => {
           this._args.map = value as PointTextureType;
           this.update({ map: this.textures[this._args.map] });
         },

@@ -114,8 +114,8 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         type: "texture",
         label: "alphaMap",
         imageUrl: LAVA_TEXTURES.alphaMap.url,
-        initChecked: this._args.alphaMap,
-        onChange: (value) => {
+        initValue: this._args.alphaMap,
+        update: (value) => {
           this._args.alphaMap = value;
           this.update({
             alphaMap: this._args.alphaMap ? this.textures.alphaMap : null,
@@ -126,8 +126,8 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         type: "texture",
         label: "aoMap",
         imageUrl: LAVA_TEXTURES.aoMap.url,
-        initChecked: this._args.aoMap,
-        onChange: (value) => {
+        initValue: this._args.aoMap,
+        update: (value) => {
           this._args.aoMap = value;
           this.update({ aoMap: this._args.aoMap ? this.textures.aoMap : null });
         },
@@ -140,7 +140,7 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         step: 1,
         marks: true,
         initValue: this._args.aoMapIntensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.aoMapIntensity = value;
           this.update({ aoMapIntensity: this._args.aoMapIntensity });
         },
@@ -149,8 +149,8 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         type: "texture",
         label: "displacementMap",
         imageUrl: LAVA_TEXTURES.displacementMap.url,
-        initChecked: this._args.displacementMap,
-        onChange: (value) => {
+        initValue: this._args.displacementMap,
+        update: (value) => {
           this._args.displacementMap = value;
           this.update({
             displacementMap: this._args.displacementMap
@@ -166,7 +166,7 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.displacementBias,
-        onChange: (value) => {
+        update: (value) => {
           this._args.displacementBias = value;
           this.update({ displacementBias: this._args.displacementBias });
         },
@@ -178,7 +178,7 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.displacementScale,
-        onChange: (value) => {
+        update: (value) => {
           this._args.displacementScale = value;
           this.update({ displacementScale: this._args.displacementScale });
         },
@@ -187,8 +187,8 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         type: "texture",
         label: "map",
         imageUrl: LAVA_TEXTURES.map.url,
-        initChecked: this._args.map,
-        onChange: (value) => {
+        initValue: this._args.map,
+        update: (value) => {
           this._args.map = value;
           this.update({
             map: this._args.map ? this.textures.map : null,
@@ -199,8 +199,8 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         type: "texture",
         label: "normalMap",
         imageUrl: LAVA_TEXTURES.normalMap.url,
-        initChecked: this._args.normalMap,
-        onChange: (value) => {
+        initValue: this._args.normalMap,
+        update: (value) => {
           this._args.normalMap = value;
           this.update({
             normalMap: this._args.normalMap ? this.textures.normalMap : null,
@@ -211,8 +211,8 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         type: "texture",
         label: "roughnessMap",
         imageUrl: LAVA_TEXTURES.roughnessMap.url,
-        initChecked: this._args.roughnessMap,
-        onChange: (value) => {
+        initValue: this._args.roughnessMap,
+        update: (value) => {
           this._args.roughnessMap = value;
           this.update({
             roughnessMap: this._args.roughnessMap
@@ -229,7 +229,7 @@ class LavaMaterialHelper implements LavaMaterialHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.roughness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.roughness = value;
           this.update({ roughness: this._args.roughness });
         },

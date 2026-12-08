@@ -56,7 +56,7 @@ class PerspectiveCameraService implements PerspectiveCameraServiceType {
         max: 10,
         step: 0.1,
         initValue: DEFAULT_OPTIONS.near,
-        onChange: (value) => this.updateCamera({ option: "near", value }),
+        update: (value) => this.updateCamera({ option: "near", value }),
       },
       {
         type: "range",
@@ -65,7 +65,7 @@ class PerspectiveCameraService implements PerspectiveCameraServiceType {
         max: 100,
         step: 1,
         initValue: DEFAULT_OPTIONS.far,
-        onChange: (value) => this.updateCamera({ option: "far", value }),
+        update: (value) => this.updateCamera({ option: "far", value }),
       },
       {
         type: "range",
@@ -74,7 +74,7 @@ class PerspectiveCameraService implements PerspectiveCameraServiceType {
         max: 80,
         step: 1,
         initValue: DEFAULT_OPTIONS.fov,
-        onChange: (value) => this.updateCamera({ option: "fov", value }),
+        update: (value) => this.updateCamera({ option: "fov", value }),
       },
     ]);
   }

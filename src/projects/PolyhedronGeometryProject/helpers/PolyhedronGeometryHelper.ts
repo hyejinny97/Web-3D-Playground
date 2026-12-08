@@ -41,7 +41,7 @@ class PolyhedronGeometryHelper implements GeometryHelper {
         step: 0.1,
         marks: true,
         initValue: this.args.radius,
-        onChange: (value) => {
+        update: (value) => {
           this.args.radius = value;
           update({ radius: value, detail: this.args.detail });
         },
@@ -54,7 +54,7 @@ class PolyhedronGeometryHelper implements GeometryHelper {
         step: 1,
         marks: true,
         initValue: this.args.detail,
-        onChange: (value) => {
+        update: (value) => {
           this.args.detail = value;
           update({ radius: this.args.radius, detail: value });
         },

@@ -73,7 +73,7 @@ class LatheGeometryHelper implements GeometryHelper {
         label: "points",
         options: POINTS.map((point) => ({ label: point, value: point })),
         initValue: this._args.points,
-        onChange: (value) => {
+        update: (value) => {
           this._args.points = value as PointsType;
           update();
         },
@@ -85,7 +85,7 @@ class LatheGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.segments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.segments = value;
           update();
         },
@@ -97,7 +97,7 @@ class LatheGeometryHelper implements GeometryHelper {
         max: 360,
         step: 10,
         initValue: THREE.MathUtils.radToDeg(this._args.phiStart),
-        onChange: (value) => {
+        update: (value) => {
           this._args.phiStart = THREE.MathUtils.degToRad(value);
           update();
         },
@@ -109,7 +109,7 @@ class LatheGeometryHelper implements GeometryHelper {
         max: 360,
         step: 10,
         initValue: THREE.MathUtils.radToDeg(this._args.phiLength),
-        onChange: (value) => {
+        update: (value) => {
           this._args.phiLength = THREE.MathUtils.degToRad(value);
           update();
         },

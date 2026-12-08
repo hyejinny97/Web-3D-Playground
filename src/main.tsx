@@ -6,7 +6,7 @@ import JinniProvider, {
   createDesignSystem,
 } from "@jinni-labs/ui/JinniProvider";
 import ProjectProvider from "@/components/providers/ProjectProvider.tsx";
-import ControlProvider from "@/components/providers/ControlProvider.tsx";
+import ControlProvider from "@/components/providers/ControlProvider";
 import AssetsCacheProvider from "./components/providers/AssetsCacheProvider.tsx";
 
 const designSystem = createDesignSystem({

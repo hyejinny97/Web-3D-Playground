@@ -38,7 +38,7 @@ class IcosahedronGeometryHelper implements GeometryHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.radius,
-        onChange: (value) => {
+        update: (value) => {
           this._args.radius = value;
           update();
         },
@@ -51,7 +51,7 @@ class IcosahedronGeometryHelper implements GeometryHelperType {
         step: 1,
         marks: true,
         initValue: this._args.detail,
-        onChange: (value) => {
+        update: (value) => {
           this._args.detail = value;
           update();
         },

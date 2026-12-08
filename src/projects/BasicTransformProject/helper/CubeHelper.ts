@@ -163,7 +163,7 @@ class CubeHelper implements CubeHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.positionX,
-        onChange: (value) => {
+        update: (value) => {
           this.update({ positionX: value });
         },
       },
@@ -174,7 +174,7 @@ class CubeHelper implements CubeHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.positionY,
-        onChange: (value) => {
+        update: (value) => {
           this.update({ positionY: value });
         },
       },
@@ -185,7 +185,7 @@ class CubeHelper implements CubeHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.positionZ,
-        onChange: (value) => {
+        update: (value) => {
           this.update({ positionZ: value });
         },
       },
@@ -196,7 +196,7 @@ class CubeHelper implements CubeHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.scaleX,
-        onChange: (value) => {
+        update: (value) => {
           this.update({ scaleX: value });
         },
       },
@@ -207,7 +207,7 @@ class CubeHelper implements CubeHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.scaleY,
-        onChange: (value) => {
+        update: (value) => {
           this.update({ scaleY: value });
         },
       },
@@ -218,7 +218,7 @@ class CubeHelper implements CubeHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.scaleZ,
-        onChange: (value) => {
+        update: (value) => {
           this.update({ scaleZ: value });
         },
       },
@@ -229,7 +229,7 @@ class CubeHelper implements CubeHelperType {
         max: 360,
         step: 1,
         initValue: THREE.MathUtils.radToDeg(this._args.rotationX),
-        onChange: (value) => {
+        update: (value) => {
           this.update({ rotationX: THREE.MathUtils.degToRad(value) });
         },
       },
@@ -240,7 +240,7 @@ class CubeHelper implements CubeHelperType {
         max: 360,
         step: 1,
         initValue: THREE.MathUtils.radToDeg(this._args.rotationY),
-        onChange: (value) => {
+        update: (value) => {
           this.update({ rotationY: THREE.MathUtils.degToRad(value) });
         },
       },
@@ -251,7 +251,7 @@ class CubeHelper implements CubeHelperType {
         max: 360,
         step: 1,
         initValue: THREE.MathUtils.radToDeg(this._args.rotationZ),
-        onChange: (value) => {
+        update: (value) => {
           this.update({ rotationZ: THREE.MathUtils.degToRad(value) });
         },
       },
@@ -263,7 +263,7 @@ class CubeHelper implements CubeHelperType {
           value: name,
         })),
         initValue: this._args.rotationAxes,
-        onChange: (value) => {
+        update: (value) => {
           this._args.rotationAxes = value as RotationAxesType;
         },
       },

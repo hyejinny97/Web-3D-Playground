@@ -74,7 +74,7 @@ class TextGeometryHelper implements GeometryHelper {
         type: "text-input",
         label: "text",
         initValue: this._args.text,
-        onChange: (value) => {
+        update: (value) => {
           this._args.text = value;
           update(value.length !== 0);
         },
@@ -87,7 +87,7 @@ class TextGeometryHelper implements GeometryHelper {
           value: name,
         })),
         initValue: this._args.font,
-        onChange: (value) => {
+        update: (value) => {
           this._args.font = value as string;
           update();
         },
@@ -97,7 +97,7 @@ class TextGeometryHelper implements GeometryHelper {
         label: "direction",
         options: DIRECTION.map((dir) => ({ label: dir, value: dir })),
         initValue: this._args.direction,
-        onChange: (value) => {
+        update: (value) => {
           this._args.direction = value as DirectionType;
           update(true);
         },
@@ -109,7 +109,7 @@ class TextGeometryHelper implements GeometryHelper {
         max: 150,
         step: 1,
         initValue: this._args.size,
-        onChange: (value) => {
+        update: (value) => {
           this._args.size = value;
           update();
         },
@@ -123,7 +123,7 @@ class TextGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.curveSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.curveSegments = value;
           update();
         },
@@ -135,7 +135,7 @@ class TextGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.steps,
-        onChange: (value) => {
+        update: (value) => {
           this._args.steps = value;
           update();
         },
@@ -147,7 +147,7 @@ class TextGeometryHelper implements GeometryHelper {
         max: 70,
         step: 1,
         initValue: this._args.depth,
-        onChange: (value) => {
+        update: (value) => {
           this._args.depth = value;
           update();
         },
@@ -155,8 +155,8 @@ class TextGeometryHelper implements GeometryHelper {
       {
         type: "checkbox",
         label: "bevelEnabled",
-        initChecked: this._args.bevelEnabled,
-        onChange: (value) => {
+        initValue: this._args.bevelEnabled,
+        update: (value) => {
           this._args.bevelEnabled = value;
           update();
         },
@@ -168,7 +168,7 @@ class TextGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.bevelThickness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.bevelThickness = value;
           update();
         },
@@ -180,7 +180,7 @@ class TextGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.bevelSize,
-        onChange: (value) => {
+        update: (value) => {
           this._args.bevelSize = value;
           update();
         },
@@ -193,7 +193,7 @@ class TextGeometryHelper implements GeometryHelper {
         step: 1,
         marks: true,
         initValue: this._args.bevelOffset,
-        onChange: (value) => {
+        update: (value) => {
           this._args.bevelOffset = value;
           update();
         },
@@ -206,7 +206,7 @@ class TextGeometryHelper implements GeometryHelper {
         step: 1,
         marks: true,
         initValue: this._args.bevelSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.bevelSegments = value;
           update();
         },

@@ -1,15 +1,20 @@
-import { useState } from "react";
+import { memo, useCallback } from "react";
 import ControlGrid from "./ControlGrid";
-import type { CheckboxControlType } from "@/types/controls";
 import Checkbox from "@jinni-labs/ui/Checkbox";
 import Text from "@jinni-labs/ui/Text";
+import type { CheckboxControlPropType } from "@/types/controlProps";
 
 const CheckboxControl = ({
   label,
-  initChecked,
+  value,
   onChange,
-}: CheckboxControlType) => {
-  const [checked, setChecked] = useState<boolean>(initChecked ?? false);
+}: CheckboxControlPropType) => {
+  const onCheckboxChange = useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      onChange(event.target.checked);
+    },
+    [onChange],
+  );
 
   return (
     <ControlGrid>
@@ -18,16 +23,12 @@ const CheckboxControl = ({
       </Text>
       <Checkbox
         className="col-span-2"
-        checked={checked}
-        onChange={(e) => {
-          const { checked } = e.target;
-          setChecked(checked);
-          onChange?.(checked);
-        }}
+        checked={value}
+        onChange={onCheckboxChange}
         size="sm"
       />
     </ControlGrid>
   );
 };
 
-export default CheckboxControl;
+export default memo(CheckboxControl);

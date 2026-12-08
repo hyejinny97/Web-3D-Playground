@@ -1,64 +1,66 @@
 import type { HEX } from "@jinni-labs/ui/types";
 
-export type RangeControlType = {
-  type: "range";
+interface BaseControlType {
   label: string;
+}
+
+export interface RangeControlType extends BaseControlType {
+  type: "range";
   min?: number;
   max?: number;
   step?: number;
   marks?: boolean;
-  initValue?: number;
-  onChange?: (value: number) => void;
-};
+  initValue: number;
+  update?: (value: number) => void;
+  listen?: () => number;
+}
 
-export type CheckboxControlType = {
+export interface CheckboxControlType extends BaseControlType {
   type: "checkbox";
-  label: string;
-  initChecked?: boolean;
-  onChange?: (checked: boolean) => void;
-};
+  initValue: boolean;
+  update?: (value: boolean) => void;
+  listen?: () => boolean;
+}
 
-export type PlainTextControlType = {
+export interface PlainTextControlType extends BaseControlType {
   type: "plain-text";
-  label: string;
   content: string;
-};
+}
 
-export type TextInputControlType = {
+export interface TextInputControlType extends BaseControlType {
   type: "text-input";
-  label: string;
-  initValue?: string;
-  onChange?: (value: string) => void;
-};
+  initValue: string;
+  update?: (value: string) => void;
+  listen?: () => string;
+}
 
-export type SelectControlType = {
+export interface SelectControlType extends BaseControlType {
   type: "select";
-  label: string;
   options: { label: string; value: string | number }[];
-  initValue?: string | number;
-  onChange?: (value: string | number) => void;
-};
+  initValue: string | number;
+  update?: (value: string | number) => void;
+  listen?: () => string | number;
+}
 
-export type ColorControlType = {
+export interface ColorControlType extends BaseControlType {
   type: "color";
-  label: string;
   initValue: HEX;
-  onChange?: (value: HEX) => void;
-};
+  update?: (value: HEX) => void;
+  listen?: () => HEX;
+}
 
-export type TextureControlType = {
+export interface TextureControlType extends BaseControlType {
   type: "texture";
-  label: string;
   imageUrl: string;
-  initChecked: boolean;
-  onChange?: (checked: boolean) => void;
-};
+  initValue: boolean;
+  update?: (value: boolean) => void;
+  listen?: () => boolean;
+}
 
-export type ImageViewControlType = {
+export interface ImageViewControlType extends BaseControlType {
   type: "image-view";
-  label: string;
   imageUrl: string;
-};
+}
 
 export type ControlType =
   | RangeControlType

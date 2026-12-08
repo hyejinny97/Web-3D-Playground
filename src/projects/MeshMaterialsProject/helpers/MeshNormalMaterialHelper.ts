@@ -49,8 +49,8 @@ class MeshNormalMaterialHelper implements MeshNormalMaterialHelperType {
       {
         type: "checkbox",
         label: "wireframe",
-        initChecked: this._args.wireframe,
-        onChange: (value) => {
+        initValue: this._args.wireframe,
+        update: (value) => {
           this._args.wireframe = value;
           this.update({ wireframe: this._args.wireframe });
         },

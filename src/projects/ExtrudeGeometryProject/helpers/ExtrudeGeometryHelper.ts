@@ -90,7 +90,7 @@ class ExtrudeGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.curveSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.curveSegments = value;
           update();
         },
@@ -102,7 +102,7 @@ class ExtrudeGeometryHelper implements GeometryHelper {
         max: 30,
         step: 1,
         initValue: this._args.steps,
-        onChange: (value) => {
+        update: (value) => {
           this._args.steps = value;
           update();
         },
@@ -114,7 +114,7 @@ class ExtrudeGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.depth,
-        onChange: (value) => {
+        update: (value) => {
           this._args.depth = value;
           update();
         },
@@ -122,8 +122,8 @@ class ExtrudeGeometryHelper implements GeometryHelper {
       {
         type: "checkbox",
         label: "bevelEnabled",
-        initChecked: this._args.bevelEnabled,
-        onChange: (value) => {
+        initValue: this._args.bevelEnabled,
+        update: (value) => {
           this._args.bevelEnabled = value;
           update();
         },
@@ -136,7 +136,7 @@ class ExtrudeGeometryHelper implements GeometryHelper {
         step: 0.1,
         marks: true,
         initValue: this._args.bevelThickness,
-        onChange: (value) => {
+        update: (value) => {
           this._args.bevelThickness = value;
           update();
         },
@@ -149,7 +149,7 @@ class ExtrudeGeometryHelper implements GeometryHelper {
         step: 0.1,
         marks: true,
         initValue: this._args.bevelSize,
-        onChange: (value) => {
+        update: (value) => {
           this._args.bevelSize = value;
           update();
         },
@@ -162,7 +162,7 @@ class ExtrudeGeometryHelper implements GeometryHelper {
         step: 0.1,
         marks: true,
         initValue: this._args.bevelOffset,
-        onChange: (value) => {
+        update: (value) => {
           this._args.bevelOffset = value;
           update();
         },
@@ -175,7 +175,7 @@ class ExtrudeGeometryHelper implements GeometryHelper {
         step: 1,
         marks: true,
         initValue: this._args.bevelSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.bevelSegments = value;
           update();
         },

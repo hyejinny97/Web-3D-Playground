@@ -119,7 +119,7 @@ class ShapeGeometryHelper implements GeometryHelper {
         label: "shapes",
         options: SHAPES.map((shape) => ({ label: shape, value: shape })),
         initValue: this._args.shapeName,
-        onChange: (value) => {
+        update: (value) => {
           const shapeValue = value as string;
           if (this.validateShapeName(shapeValue)) {
             this._args.shapeName = shapeValue;
@@ -134,7 +134,7 @@ class ShapeGeometryHelper implements GeometryHelper {
         max: 20,
         step: 1,
         initValue: this._args.curveSegments,
-        onChange: (value) => {
+        update: (value) => {
           this._args.curveSegments = value;
           update();
         },

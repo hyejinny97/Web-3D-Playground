@@ -109,7 +109,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
           value: name,
         })),
         initValue: this._args.image,
-        onChange: (value) => {
+        update: (value) => {
           this._args.image = value as ImageType;
           this.updateTexture(this._args.image, omit(this._args, ["image"]));
           this.mapTextureToMaterial(this._args.image);
@@ -123,7 +123,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
           value,
         })),
         initValue: this._args.wrapS,
-        onChange: (value) => {
+        update: (value) => {
           this._args.wrapS = value as THREE.Wrapping;
           this.updateTexture(this._args.image, { wrapS: this._args.wrapS });
         },
@@ -136,7 +136,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
           value,
         })),
         initValue: this._args.wrapT,
-        onChange: (value) => {
+        update: (value) => {
           this._args.wrapT = value as THREE.Wrapping;
           this.updateTexture(this._args.image, { wrapT: this._args.wrapT });
         },
@@ -149,7 +149,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
         step: 1,
         marks: true,
         initValue: this._args.repeatX,
-        onChange: (value) => {
+        update: (value) => {
           this._args.repeatX = value;
           this.updateTexture(this._args.image, { repeatX: this._args.repeatX });
         },
@@ -162,7 +162,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
         step: 1,
         marks: true,
         initValue: this._args.repeatY,
-        onChange: (value) => {
+        update: (value) => {
           this._args.repeatY = value;
           this.updateTexture(this._args.image, { repeatY: this._args.repeatY });
         },
@@ -174,7 +174,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.offsetX,
-        onChange: (value) => {
+        update: (value) => {
           this._args.offsetX = value;
           this.updateTexture(this._args.image, { offsetX: this._args.offsetX });
         },
@@ -186,7 +186,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
         max: 1,
         step: 0.1,
         initValue: this._args.offsetY,
-        onChange: (value) => {
+        update: (value) => {
           this._args.offsetY = value;
           this.updateTexture(this._args.image, { offsetY: this._args.offsetY });
         },
@@ -199,7 +199,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.centerX,
-        onChange: (value) => {
+        update: (value) => {
           this._args.centerX = value;
           this.updateTexture(this._args.image, { centerX: this._args.centerX });
         },
@@ -212,7 +212,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
         step: 0.1,
         marks: true,
         initValue: this._args.centerY,
-        onChange: (value) => {
+        update: (value) => {
           this._args.centerY = value;
           this.updateTexture(this._args.image, { centerY: this._args.centerY });
         },
@@ -224,7 +224,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
         max: 360,
         step: 1,
         initValue: THREE.MathUtils.radToDeg(this._args.rotation),
-        onChange: (value) => {
+        update: (value) => {
           this._args.rotation = THREE.MathUtils.degToRad(value);
           this.updateTexture(this._args.image, {
             rotation: this._args.rotation,
@@ -239,7 +239,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
           value,
         })),
         initValue: this._args.minFilter,
-        onChange: (value) => {
+        update: (value) => {
           this._args.minFilter = value as THREE.MinificationTextureFilter;
           this.updateTexture(this._args.image, {
             minFilter: this._args.minFilter,
@@ -254,7 +254,7 @@ class TextureMaterialHelper implements TextureMaterialHelperType {
           value,
         })),
         initValue: this._args.magFilter,
-        onChange: (value) => {
+        update: (value) => {
           this._args.magFilter = value as THREE.MagnificationTextureFilter;
           this.updateTexture(this._args.image, {
             magFilter: this._args.magFilter,

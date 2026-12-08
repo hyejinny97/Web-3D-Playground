@@ -40,8 +40,8 @@ class FogHelper implements FogHelperType {
       {
         type: "checkbox",
         label: "fog",
-        initChecked: this._args.fog,
-        onChange: (value) => {
+        initValue: this._args.fog,
+        update: (value) => {
           this._args.fog = value;
           this.update();
         },
@@ -50,7 +50,7 @@ class FogHelper implements FogHelperType {
         type: "color",
         label: "fogColor",
         initValue: `#${this._args.fogColor.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.fogColor = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -64,7 +64,7 @@ class FogHelper implements FogHelperType {
         max: 0.2,
         step: 0.01,
         initValue: this._args.fogDensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.fogDensity = value;
           this.update();
         },

@@ -101,7 +101,7 @@ class MeshToonMaterialHelper implements MeshToonMaterialHelperType {
         type: "color",
         label: "color",
         initValue: `#${this._args.color.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.color = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -111,8 +111,8 @@ class MeshToonMaterialHelper implements MeshToonMaterialHelperType {
       {
         type: "checkbox",
         label: "fog",
-        initChecked: this._args.fog,
-        onChange: (value) => {
+        initValue: this._args.fog,
+        update: (value) => {
           this._args.fog = value;
           this.update({ fog: this._args.fog });
         },
@@ -120,8 +120,8 @@ class MeshToonMaterialHelper implements MeshToonMaterialHelperType {
       {
         type: "checkbox",
         label: "wireframe",
-        initChecked: this._args.wireframe,
-        onChange: (value) => {
+        initValue: this._args.wireframe,
+        update: (value) => {
           this._args.wireframe = value;
           this.update({ wireframe: this._args.wireframe });
         },
@@ -130,7 +130,7 @@ class MeshToonMaterialHelper implements MeshToonMaterialHelperType {
         type: "color",
         label: "emissive",
         initValue: `#${this._args.emissive.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.emissive = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -144,7 +144,7 @@ class MeshToonMaterialHelper implements MeshToonMaterialHelperType {
         max: 2,
         step: 0.1,
         initValue: this._args.emissiveIntensity,
-        onChange: (value) => {
+        update: (value) => {
           this._args.emissiveIntensity = value;
           this.update({ emissiveIntensity: this._args.emissiveIntensity });
         },
@@ -157,7 +157,7 @@ class MeshToonMaterialHelper implements MeshToonMaterialHelperType {
           value: name,
         })),
         initValue: this._args.gradientMap,
-        onChange: (value) => {
+        update: (value) => {
           this._args.gradientMap = value as GradientMapTextureType;
           this.update({ gradientMap: this.textures[this._args.gradientMap] });
         },

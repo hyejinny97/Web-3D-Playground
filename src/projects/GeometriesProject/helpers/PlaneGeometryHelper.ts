@@ -35,7 +35,7 @@ class PlaneGeometryHelper implements GeometryHelper {
         step: 0.5,
         marks: true,
         initValue: this.args.width,
-        onChange: (value) => {
+        update: (value) => {
           this.args.width = value;
           update();
         },
@@ -48,7 +48,7 @@ class PlaneGeometryHelper implements GeometryHelper {
         step: 0.5,
         marks: true,
         initValue: this.args.height,
-        onChange: (value) => {
+        update: (value) => {
           this.args.height = value;
           update();
         },
@@ -61,7 +61,7 @@ class PlaneGeometryHelper implements GeometryHelper {
         step: 1,
         marks: true,
         initValue: this.args.widthSegments,
-        onChange: (value) => {
+        update: (value) => {
           this.args.widthSegments = value;
           update();
         },
@@ -74,7 +74,7 @@ class PlaneGeometryHelper implements GeometryHelper {
         step: 1,
         marks: true,
         initValue: this.args.heightSegments,
-        onChange: (value) => {
+        update: (value) => {
           this.args.heightSegments = value;
           update();
         },

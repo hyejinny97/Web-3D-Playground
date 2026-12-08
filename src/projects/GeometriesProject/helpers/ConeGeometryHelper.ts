@@ -41,7 +41,7 @@ class ConeGeometryHelper implements GeometryHelper {
         step: 0.5,
         marks: true,
         initValue: this.args.radius,
-        onChange: (value) => {
+        update: (value) => {
           this.args.radius = value;
           update();
         },
@@ -54,7 +54,7 @@ class ConeGeometryHelper implements GeometryHelper {
         step: 0.5,
         marks: true,
         initValue: this.args.height,
-        onChange: (value) => {
+        update: (value) => {
           this.args.height = value;
           update();
         },
@@ -66,7 +66,7 @@ class ConeGeometryHelper implements GeometryHelper {
         max: 50,
         step: 1,
         initValue: this.args.radialSegments,
-        onChange: (value) => {
+        update: (value) => {
           this.args.radialSegments = value;
           update();
         },
@@ -79,7 +79,7 @@ class ConeGeometryHelper implements GeometryHelper {
         step: 1,
         marks: true,
         initValue: this.args.heightSegments,
-        onChange: (value) => {
+        update: (value) => {
           this.args.heightSegments = value;
           update();
         },
@@ -87,8 +87,8 @@ class ConeGeometryHelper implements GeometryHelper {
       {
         type: "checkbox",
         label: "openEnded",
-        initChecked: this.args.openEnded,
-        onChange: (value) => {
+        initValue: this.args.openEnded,
+        update: (value) => {
           this.args.openEnded = value;
           update();
         },
@@ -100,7 +100,7 @@ class ConeGeometryHelper implements GeometryHelper {
         max: 360,
         step: 10,
         initValue: THREE.MathUtils.radToDeg(this.args.thetaStart),
-        onChange: (value) => {
+        update: (value) => {
           this.args.thetaStart = THREE.MathUtils.degToRad(value);
           update();
         },
@@ -112,7 +112,7 @@ class ConeGeometryHelper implements GeometryHelper {
         max: 360,
         step: 10,
         initValue: THREE.MathUtils.radToDeg(this.args.thetaLength),
-        onChange: (value) => {
+        update: (value) => {
           this.args.thetaLength = THREE.MathUtils.degToRad(value);
           update();
         },

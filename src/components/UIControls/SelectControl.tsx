@@ -1,15 +1,23 @@
+import { memo, useCallback } from "react";
 import ControlGrid from "./ControlGrid";
-import type { SelectControlType } from "@/types/controls";
 import Select from "@jinni-labs/ui/Select";
-import Option from "@jinni-labs/ui/Option";
+import Option, { type OptionValueType } from "@jinni-labs/ui/Option";
 import Text from "@jinni-labs/ui/Text";
+import type { SelectControlPropType } from "@/types/controlProps";
 
 const SelectControl = ({
   label,
   options,
-  initValue,
+  value,
   onChange,
-}: SelectControlType) => {
+}: SelectControlPropType) => {
+  const onSelectChange = useCallback(
+    (_: Event | React.SyntheticEvent, value: OptionValueType) => {
+      onChange(value);
+    },
+    [onChange],
+  );
+
   return (
     <ControlGrid>
       <Text className="typo-label-medium wrap-break-word select-none">
@@ -17,10 +25,8 @@ const SelectControl = ({
       </Text>
       <Select
         className="col-span-2 min-w-0! w-full!"
-        defaultValue={initValue}
-        onChange={(_, value) => {
-          onChange?.(value);
-        }}
+        defaultValue={value}
+        onChange={onSelectChange}
         size="sm"
       >
         {options.map(({ label, value }) => (
@@ -33,4 +39,4 @@ const SelectControl = ({
   );
 };
 
-export default SelectControl;
+export default memo(SelectControl);

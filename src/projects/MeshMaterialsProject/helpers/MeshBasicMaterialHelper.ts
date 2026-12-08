@@ -56,7 +56,7 @@ class MeshBasicMaterialHelper implements MeshBasicMaterialHelperType {
         type: "color",
         label: "color",
         initValue: `#${this._args.color.getHexString()}` as HEX,
-        onChange: (value) => {
+        update: (value) => {
           const valueRemovedAlpha =
             value.length === 9 ? value.slice(0, 7) : value;
           this._args.color = new THREE.Color().setStyle(valueRemovedAlpha);
@@ -66,8 +66,8 @@ class MeshBasicMaterialHelper implements MeshBasicMaterialHelperType {
       {
         type: "checkbox",
         label: "fog",
-        initChecked: this._args.fog,
-        onChange: (value) => {
+        initValue: this._args.fog,
+        update: (value) => {
           this._args.fog = value;
           this.update({ fog: this._args.fog });
         },
@@ -75,8 +75,8 @@ class MeshBasicMaterialHelper implements MeshBasicMaterialHelperType {
       {
         type: "checkbox",
         label: "wireframe",
-        initChecked: this._args.wireframe,
-        onChange: (value) => {
+        initValue: this._args.wireframe,
+        update: (value) => {
           this._args.wireframe = value;
           this.update({ wireframe: this._args.wireframe });
         },
