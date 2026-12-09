@@ -327,6 +327,13 @@ const CAMERA_PROJECTS: ProjectType[] = [
     tags: [],
     component: lazy(() => import("@/components/projects/CamerasCanvas")),
   },
+  {
+    id: "camera-controls",
+    title: "Camera controls",
+    imageUrl: "",
+    tags: [],
+    component: lazy(() => import("@/components/projects/CameraControlsCanvas")),
+  },
 ];
 
 export const ALL_PROJECTS = [
