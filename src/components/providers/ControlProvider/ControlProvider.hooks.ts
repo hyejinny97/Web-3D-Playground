@@ -29,6 +29,9 @@ export const useProcessor = (
         if (!prevControlProp || !isControlPropType(prevControlProp, type)) {
           return prevOuterMap;
         }
+        if ("value" in prevControlProp && prevControlProp.value === value) {
+          return prevOuterMap;
+        }
 
         const nextOuterMap = new Map(prevOuterMap);
         const prevInnerMap = nextOuterMap.get(groupName);
