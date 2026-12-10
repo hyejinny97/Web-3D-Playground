@@ -1,6 +1,9 @@
 import * as THREE from "three";
 import type { Controls } from "three";
 import type { OrbitControls } from "three/examples/jsm/Addons.js";
+import type { CONTROLS } from "./CameraControlsProject.constants";
+
+export type ControlType = (typeof CONTROLS)[keyof typeof CONTROLS];
 
 export interface LoadManagerType {
   onStart: () => void;

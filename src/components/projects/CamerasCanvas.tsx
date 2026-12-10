@@ -71,7 +71,6 @@ const CamerasCanvas = () => {
         <div ref={view1Ref} id="view1" className="w-full h-full" />
         <div ref={view2Ref} id="view2" className="w-full h-full" />
       </Stack>
-      (
       <Box
         className="absolute bottom-2.5 left-1/2 -translate-1/2 p-2.5 bg-[#fffa]"
         round="sm"
@@ -95,7 +94,6 @@ const CamerasCanvas = () => {
           </Stack>
         </RadioGroup>
       </Box>
-      )
     </div>
   );
 };

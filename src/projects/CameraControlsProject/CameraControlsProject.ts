@@ -3,6 +3,7 @@ import BaseProject from "../BaseProject";
 import { RenderLoop } from "@/decorators/renderLoop";
 import OrbitControlsService from "./helpers/OrbitControlsService";
 import type {
+  ControlType,
   LoadManagerType,
   OrbitControlsServiceType,
 } from "./CameraControlsProject.types";
@@ -81,6 +82,10 @@ class CameraControlsProject extends BaseProject {
     );
     manager.onStart = onStart;
     return manager;
+  }
+
+  changeControl(control: ControlType) {
+    void control;
   }
 
   update() {
