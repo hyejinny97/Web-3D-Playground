@@ -7,6 +7,7 @@ import type {
 } from "../CameraControlsProject.types";
 import OrbitControlsHelper from "./OrbitControlsHelper";
 import TrackballControlsHelper from "./TrackballControlsHelper";
+import MapControlsHelper from "./MapControlsHelper";
 
 class ControlsService implements ControlsServiceType {
   private controlHelperMap: Map<ControlType, ControlsHelperType> = new Map();
@@ -33,9 +34,15 @@ class ControlsService implements ControlsServiceType {
       domElement,
       controlUI,
     });
+    const mapHelper = new MapControlsHelper({
+      camera,
+      domElement,
+      controlUI,
+    });
 
     this.controlHelperMap.set(orbitHelper.name, orbitHelper);
     this.controlHelperMap.set(trackballHelper.name, trackballHelper);
+    this.controlHelperMap.set(mapHelper.name, mapHelper);
 
     const initControlHelper = this.controlHelperMap.get(initControl);
     if (!initControlHelper) {
@@ -51,12 +58,12 @@ class ControlsService implements ControlsServiceType {
 
   private activateHelperOnly(control: ControlType) {
     [...this.controlHelperMap].forEach(([, helper]) => {
+      helper.reset();
       if (helper.name === control) {
         helper.enable();
         helper.createControlUI();
       } else {
         helper.disable();
-        helper.reset();
       }
     });
   }
