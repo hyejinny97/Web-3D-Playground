@@ -1,14 +1,14 @@
 import * as THREE from "three";
 import BaseProject from "../BaseProject";
 import { RenderLoop } from "@/decorators/renderLoop";
-import OrbitControlsService from "./helpers/OrbitControlsService";
 import type {
   ControlType,
   LoadManagerType,
-  OrbitControlsServiceType,
 } from "./CameraControlsProject.types";
 import type { ConstructorProps } from "@/types/project";
 import WorldMapSphere from "./helpers/WorldMapSphere";
+import ControlsService from "./helpers/ControlsService";
+import { CONTROLS } from "./CameraControlsProject.constants";
 
 type CameraControlsProjectProps = Required<ConstructorProps> & {
   loadManager: LoadManagerType;
@@ -18,7 +18,8 @@ type CameraControlsProjectProps = Required<ConstructorProps> & {
 class CameraControlsProject extends BaseProject {
   private loadManager: LoadManagerType;
   private stopRender = false;
-  declare private controlService: OrbitControlsServiceType;
+  declare private controlsService: ControlsService;
+  declare private control: ControlType;
 
   constructor({
     canvasEl,
@@ -27,7 +28,9 @@ class CameraControlsProject extends BaseProject {
   }: CameraControlsProjectProps) {
     super({ canvasEl, controlUI });
     this.loadManager = loadManager;
+    this.control = CONTROLS.orbit;
     this.setupModel();
+    this.setupControls();
   }
 
   init() {
@@ -35,7 +38,6 @@ class CameraControlsProject extends BaseProject {
     this.setupCamera();
     this.setupScene();
     this.setupLight();
-    this.setupControls();
     this.setupResizeObserver();
   }
 
@@ -53,14 +55,12 @@ class CameraControlsProject extends BaseProject {
   setupControls() {
     if (!this.camera || !this.controlUI) return;
 
-    this.controlService = new OrbitControlsService({
+    this.controlsService = new ControlsService({
       camera: this.camera,
       domElement: this.canvasEl,
       controlUI: this.controlUI,
+      initControl: this.control,
     });
-
-    this.controlService.createControlUI();
-    this.controls = this.controlService.control;
   }
 
   async setupModel() {
@@ -85,17 +85,18 @@ class CameraControlsProject extends BaseProject {
   }
 
   changeControl(control: ControlType) {
-    void control;
+    this.control = control;
+    this.controlsService.changeControlHelper(control);
   }
 
   update() {
-    this.controlService.update();
+    this.controlsService.update();
   }
 
   dispose() {
     super.dispose();
     this.stopRender = true;
-    this.controlService.reset();
+    this.controlsService.dispose();
   }
 }
 

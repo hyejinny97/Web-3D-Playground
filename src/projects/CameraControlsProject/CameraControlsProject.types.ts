@@ -1,6 +1,9 @@
 import * as THREE from "three";
 import type { Controls } from "three";
-import type { OrbitControls } from "three/examples/jsm/Addons.js";
+import type {
+  OrbitControls,
+  TrackballControls,
+} from "three/examples/jsm/Addons.js";
 import type { CONTROLS } from "./CameraControlsProject.constants";
 
 export type ControlType = (typeof CONTROLS)[keyof typeof CONTROLS];
@@ -11,7 +14,8 @@ export interface LoadManagerType {
   onLoad: () => void;
 }
 
-export interface ControlsServiceType {
+export interface ControlsHelperType {
+  name: ControlType;
   control: Controls;
   createControlUI: () => void;
   reset: () => void;
@@ -20,8 +24,19 @@ export interface ControlsServiceType {
   update: () => void;
 }
 
-export interface OrbitControlsServiceType extends ControlsServiceType {
+export interface OrbitControlsHelperType extends ControlsHelperType {
   control: OrbitControls;
+}
+
+export interface TrackballControlsHelperType extends ControlsHelperType {
+  control: TrackballControls;
+}
+
+export interface ControlsServiceType {
+  controlHelper: ControlsHelperType;
+  changeControlHelper: (control: ControlType) => void;
+  update: () => void;
+  dispose: () => void;
 }
 
 export interface WorldMapSphereType {

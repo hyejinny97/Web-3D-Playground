@@ -1,9 +1,10 @@
 import * as THREE from "three";
-import type { OrbitControlsServiceType } from "../CameraControlsProject.types";
+import type { OrbitControlsHelperType } from "../CameraControlsProject.types";
 import { OrbitControls } from "three/examples/jsm/Addons.js";
 import type { ControlUIType } from "@/types/project";
+import { CONTROLS } from "../CameraControlsProject.constants";
 
-const GROUP_NAME = "OrbitControls" as const;
+const GROUP_NAME = CONTROLS.orbit;
 
 const DEFAULT_OPTIONS = {
   minPolarAngle: 0,
@@ -24,7 +25,8 @@ const DEFAULT_OPTIONS = {
   autoRotateSpeed: 2,
 } as const;
 
-class OrbitControlsService implements OrbitControlsServiceType {
+class OrbitControlsHelper implements OrbitControlsHelperType {
+  private _name = CONTROLS.orbit;
   private controlUI: ControlUIType;
   private needUpdate: boolean = false;
   private _control: OrbitControls;
@@ -41,10 +43,15 @@ class OrbitControlsService implements OrbitControlsServiceType {
     this.controlUI = controlUI;
     this._control = new OrbitControls(camera, domElement);
     this.initControl();
+    this._control.saveState();
   }
 
   get control(): Readonly<OrbitControls> {
     return this._control;
+  }
+
+  get name() {
+    return this._name;
   }
 
   private initControl() {
@@ -247,6 +254,7 @@ class OrbitControlsService implements OrbitControlsServiceType {
   reset() {
     this.controlUI.removeGroup(GROUP_NAME);
     this.initControl();
+    this._control.reset();
   }
 
   enable() {
@@ -264,4 +272,4 @@ class OrbitControlsService implements OrbitControlsServiceType {
   }
 }
 
-export default OrbitControlsService;
+export default OrbitControlsHelper;
