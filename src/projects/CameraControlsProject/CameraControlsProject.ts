@@ -4,11 +4,12 @@ import { RenderLoop } from "@/decorators/renderLoop";
 import type {
   ControlType,
   LoadManagerType,
+  WorldMapShapeType,
 } from "./CameraControlsProject.types";
 import type { ConstructorProps } from "@/types/project";
-import WorldMapSphere from "./helpers/WorldMapSphere";
 import ControlsService from "./helpers/ControlsService";
-import { CONTROLS } from "./CameraControlsProject.constants";
+import { CONTROLS, WORLD_MAP_SHAPE } from "./CameraControlsProject.constants";
+import WorldMapService from "./helpers/WorldMapService";
 
 type CameraControlsProjectProps = Required<ConstructorProps> & {
   loadManager: LoadManagerType;
@@ -18,8 +19,9 @@ type CameraControlsProjectProps = Required<ConstructorProps> & {
 class CameraControlsProject extends BaseProject {
   private loadManager: LoadManagerType;
   private stopRender = false;
-  declare private controlsService: ControlsService;
   declare private control: ControlType;
+  declare private controlsService: ControlsService;
+  declare private worldMapService: WorldMapService;
 
   constructor({
     canvasEl,
@@ -65,12 +67,15 @@ class CameraControlsProject extends BaseProject {
 
   async setupModel() {
     const loadingManager = this.generateLoadingManager();
-    const worldMap = new WorldMapSphere({ loadingManager });
+    this.worldMapService = new WorldMapService({
+      loadingManager,
+      initShape: this.getWorldMapShapeByControl(this.control),
+    });
 
-    await worldMap.init();
+    await this.worldMapService.init();
     if (this.stopRender) return;
 
-    this.scene?.add(worldMap.model!);
+    this.scene?.add(this.worldMapService.model!);
   }
 
   generateLoadingManager(): THREE.LoadingManager {
@@ -84,9 +89,22 @@ class CameraControlsProject extends BaseProject {
     return manager;
   }
 
+  getWorldMapShapeByControl(control: ControlType): WorldMapShapeType {
+    switch (control) {
+      case "OrbitControls":
+      case "TrackballControls":
+        return WORLD_MAP_SHAPE.sphere;
+      case "MapControls":
+        return WORLD_MAP_SHAPE.plane;
+    }
+  }
+
   changeControl(control: ControlType) {
     this.control = control;
     this.controlsService.changeControlHelper(control);
+
+    const shape = this.getWorldMapShapeByControl(control);
+    this.worldMapService.changeModel(shape);
   }
 
   update() {

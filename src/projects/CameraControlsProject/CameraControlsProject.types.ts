@@ -1,12 +1,19 @@
 import * as THREE from "three";
 import type { Controls } from "three";
 import type {
+  MapControls,
   OrbitControls,
   TrackballControls,
 } from "three/examples/jsm/Addons.js";
-import type { CONTROLS } from "./CameraControlsProject.constants";
+import type {
+  CONTROLS,
+  WORLD_MAP_SHAPE,
+} from "./CameraControlsProject.constants";
 
 export type ControlType = (typeof CONTROLS)[keyof typeof CONTROLS];
+
+export type WorldMapShapeType =
+  (typeof WORLD_MAP_SHAPE)[keyof typeof WORLD_MAP_SHAPE];
 
 export interface LoadManagerType {
   onStart: () => void;
@@ -32,6 +39,10 @@ export interface TrackballControlsHelperType extends ControlsHelperType {
   control: TrackballControls;
 }
 
+export interface MapControlsHelperType extends ControlsHelperType {
+  control: MapControls;
+}
+
 export interface ControlsServiceType {
   controlHelper: ControlsHelperType;
   changeControlHelper: (control: ControlType) => void;
@@ -39,7 +50,8 @@ export interface ControlsServiceType {
   dispose: () => void;
 }
 
-export interface WorldMapSphereType {
-  model: THREE.Mesh | null;
+export interface WorldMapServiceType {
+  model: THREE.Object3D;
   init: () => void;
+  changeModel: (shape: WorldMapShapeType) => void;
 }
