@@ -337,6 +337,16 @@ const CAMERA_PROJECTS: ProjectType[] = [
   },
 ];
 
+const LIGHT_PROJECTS: ProjectType[] = [
+  {
+    id: "lights",
+    title: "Types of lights",
+    imageUrl: "",
+    tags: [],
+    component: lazy(() => import("@/components/projects/LightsCanvas")),
+  },
+];
+
 export const ALL_PROJECTS = [
   BASIC_PROJECT,
   ...MODEL_PROJECTS,
@@ -344,6 +354,7 @@ export const ALL_PROJECTS = [
   ...PHYSICS_PROJECTS,
   ...GAME_AI_PROJECTS,
   ...CAMERA_PROJECTS,
+  ...LIGHT_PROJECTS,
 ];
 
 export const PROJECTS_BY_DOMAIN = [
@@ -352,4 +363,5 @@ export const PROJECTS_BY_DOMAIN = [
   { domain: "Physics", projects: PHYSICS_PROJECTS },
   { domain: "Game AI", projects: GAME_AI_PROJECTS },
   { domain: "Camera", projects: CAMERA_PROJECTS },
+  { domain: "Light", projects: LIGHT_PROJECTS },
 ];
