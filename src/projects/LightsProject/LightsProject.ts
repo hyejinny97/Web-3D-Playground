@@ -3,12 +3,13 @@ import { RenderLoop } from "@/decorators/renderLoop";
 import Model from "./helpers/Model";
 import { LIGHTS, PLANE_SIZE, SPHERE_RADIUS } from "./LightsProject.constants";
 import type { ConstructorProps } from "@/types/project";
-import AmbientLightService from "./helpers/AmbientLightService";
 import type { LightType } from "./LightsProject.types";
+import LightsManager from "./helpers/LightsManager";
 
 @RenderLoop()
 class LightsProject extends BaseProject {
   declare private light: LightType;
+  declare private lightsManager: LightsManager;
 
   constructor({ canvasEl, controlUI }: Required<ConstructorProps>) {
     super({ canvasEl, controlUI });
@@ -21,9 +22,12 @@ class LightsProject extends BaseProject {
 
   setupLight() {
     if (!this.controlUI || !this.scene) return;
-    const lightService = new AmbientLightService({ controlUI: this.controlUI });
-    lightService.createControlUI();
-    this.scene.add(lightService.light);
+
+    this.lightsManager = new LightsManager({
+      scene: this.scene,
+      controlUI: this.controlUI,
+      initLight: this.light,
+    });
   }
 
   setupCamera() {
@@ -52,6 +56,12 @@ class LightsProject extends BaseProject {
 
   changeLight(light: LightType) {
     this.light = light;
+    this.lightsManager.changeLightService(light);
+  }
+
+  dispose() {
+    super.dispose();
+    this.lightsManager.dispose();
   }
 }
 
