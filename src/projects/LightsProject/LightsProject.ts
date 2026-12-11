@@ -1,14 +1,22 @@
 import BaseProject from "../BaseProject";
 import { RenderLoop } from "@/decorators/renderLoop";
 import Model from "./helpers/Model";
-import { PLANE_SIZE, SPHERE_RADIUS } from "./LightsProject.constants";
+import { LIGHTS, PLANE_SIZE, SPHERE_RADIUS } from "./LightsProject.constants";
 import type { ConstructorProps } from "@/types/project";
 import AmbientLightService from "./helpers/AmbientLightService";
+import type { LightType } from "./LightsProject.types";
 
 @RenderLoop()
 class LightsProject extends BaseProject {
+  declare private light: LightType;
+
   constructor({ canvasEl, controlUI }: Required<ConstructorProps>) {
     super({ canvasEl, controlUI });
+  }
+
+  init() {
+    this.light = LIGHTS.ambient;
+    super.init();
   }
 
   setupLight() {
@@ -40,6 +48,10 @@ class LightsProject extends BaseProject {
   setupModel() {
     const model = new Model();
     this.scene?.add(model.root);
+  }
+
+  changeLight(light: LightType) {
+    this.light = light;
   }
 }
 

@@ -1,4 +1,7 @@
 import * as THREE from "three";
+import type { LIGHTS } from "./LightsProject.constants";
+
+export type LightType = (typeof LIGHTS)[keyof typeof LIGHTS];
 
 export interface ModelType {
   root: THREE.Object3D;
