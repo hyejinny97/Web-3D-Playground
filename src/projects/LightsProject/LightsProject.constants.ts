@@ -8,3 +8,12 @@ export const PLANE_SIZE = {
 } as const;
 
 export const SPHERE_RADIUS = 1 as const;
+
+export const LIGHTS = {
+  ambient: "AmbientLight",
+  hemisphere: "HemiSphereLight",
+  directional: "DirectionalLight",
+  point: "PointLight",
+  spot: "SpotLight",
+  rectArea: "RectAreaLight",
+} as const;

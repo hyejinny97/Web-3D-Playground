@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import LightsProject from "@/projects/LightsProject";
 import type { Project } from "@/types/project";
+import useControl from "@/hooks/useControl";
 
 const LightsCanvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { add, remove, removeGroup, clearAll } = useControl();
 
   useLayoutEffect(() => {
     const container = containerRef.current;
@@ -16,6 +18,7 @@ const LightsCanvas = () => {
 
     const project: Project = new LightsProject({
       canvasEl,
+      controlUI: { add, remove, removeGroup, clearAll },
     });
     if (project.loop) project.renderLoop();
     else project.render();
@@ -24,7 +27,7 @@ const LightsCanvas = () => {
       project.dispose();
       container.removeChild(canvasEl);
     };
-  }, []);
+  }, [add, remove, removeGroup, clearAll]);
 
   return <div ref={containerRef} className="w-full h-full" />;
 };

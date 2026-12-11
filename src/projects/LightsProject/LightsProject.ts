@@ -2,9 +2,22 @@ import BaseProject from "../BaseProject";
 import { RenderLoop } from "@/decorators/renderLoop";
 import Model from "./helpers/Model";
 import { PLANE_SIZE, SPHERE_RADIUS } from "./LightsProject.constants";
+import type { ConstructorProps } from "@/types/project";
+import AmbientLightService from "./helpers/AmbientLightService";
 
 @RenderLoop()
 class LightsProject extends BaseProject {
+  constructor({ canvasEl, controlUI }: Required<ConstructorProps>) {
+    super({ canvasEl, controlUI });
+  }
+
+  setupLight() {
+    if (!this.controlUI || !this.scene) return;
+    const lightService = new AmbientLightService({ controlUI: this.controlUI });
+    lightService.createControlUI();
+    this.scene.add(lightService.light);
+  }
+
   setupCamera() {
     super.setupCamera();
     if (this.camera) {
