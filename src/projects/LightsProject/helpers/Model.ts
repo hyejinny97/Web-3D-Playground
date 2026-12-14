@@ -56,7 +56,7 @@ class Model implements ModelType {
       PLANE_SIZE.width,
       PLANE_SIZE.height,
     );
-    const material = new THREE.MeshPhongMaterial({
+    const material = new THREE.MeshStandardMaterial({
       map: this.texture,
       side: THREE.DoubleSide,
     });
@@ -68,7 +68,7 @@ class Model implements ModelType {
 
   private createSphere() {
     const geometry = new THREE.SphereGeometry(SPHERE_RADIUS);
-    const material = new THREE.MeshPhongMaterial({
+    const material = new THREE.MeshStandardMaterial({
       color: new THREE.Color("#a78bfa"),
     });
     const mesh = new THREE.Mesh(geometry, material);
@@ -83,7 +83,7 @@ class Model implements ModelType {
 
   private createTorusKnot() {
     const geometry = new THREE.TorusKnotGeometry();
-    const material = new THREE.MeshPhongMaterial({
+    const material = new THREE.MeshStandardMaterial({
       color: new THREE.Color("#fb7185"),
     });
     const mesh = new THREE.Mesh(geometry, material);

@@ -59,6 +59,10 @@ class LightsProject extends BaseProject {
     this.lightsManager.changeLightService(light);
   }
 
+  update() {
+    this.lightsManager.update();
+  }
+
   dispose() {
     super.dispose();
     this.lightsManager.dispose();

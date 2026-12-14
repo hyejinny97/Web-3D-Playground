@@ -6,6 +6,7 @@ import type {
 } from "../LightsProject.types";
 import type { ControlUIType } from "@/types/project";
 import AmbientLightService from "./AmbientLightService";
+import HemisphereLightService from "./HemisphereLightService";
 
 class LightsManager implements LightsManagerType {
   private scene: THREE.Scene;
@@ -24,7 +25,10 @@ class LightsManager implements LightsManagerType {
     this.scene = scene;
 
     const ambientService = new AmbientLightService({ controlUI });
+    const hemisphereService = new HemisphereLightService({ controlUI });
+
     this.lightServiceMap.set(ambientService.name, ambientService);
+    this.lightServiceMap.set(hemisphereService.name, hemisphereService);
 
     const initLightService = this.lightServiceMap.get(initLight);
     if (!initLightService) {
@@ -35,6 +39,7 @@ class LightsManager implements LightsManagerType {
 
     [...this.lightServiceMap].forEach(([, service]) => {
       this.scene.add(service.light);
+      if (service.lightHelper) this.scene.add(service.lightHelper);
     });
   }
 
@@ -64,7 +69,18 @@ class LightsManager implements LightsManagerType {
     }
   }
 
-  dispose() {}
+  update() {
+    [...this.lightServiceMap].forEach(([, service]) => {
+      service.update?.();
+    });
+  }
+
+  dispose() {
+    [...this.lightServiceMap].forEach(([, service]) => {
+      this.scene.remove(service.light);
+      if (service.lightHelper) service.lightHelper.dispose();
+    });
+  }
 }
 
 export default LightsManager;
