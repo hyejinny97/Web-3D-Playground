@@ -27,9 +27,23 @@ export interface HemisphereLightServiceType extends LightServiceType {
   lightHelper: THREE.HemisphereLightHelper;
 }
 
+export interface DirectionalLightServiceType extends LightServiceType {
+  light: THREE.DirectionalLight;
+  lightHelper: THREE.DirectionalLightHelper;
+}
+
 export interface LightsManagerType {
   lightService: LightServiceType;
   changeLightService: (light: LightType) => void;
   dispose: () => void;
   update: () => void;
+}
+
+export interface MatrixPropertyType {
+  positionX?: number;
+  positionY?: number;
+  positionZ?: number;
+  targetX?: number;
+  targetY?: number;
+  targetZ?: number;
 }
