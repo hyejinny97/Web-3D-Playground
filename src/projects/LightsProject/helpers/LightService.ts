@@ -17,7 +17,7 @@ abstract class LightService<
   protected controlUI: ControlUIType;
   protected abstract _name: LightType;
   protected abstract lightGroupName: string;
-  protected matrixGroupName: string = "Matrix";
+  protected matrixGroupName: string = "Transform";
 
   protected abstract _light: L;
   protected _lightHelper?: H;

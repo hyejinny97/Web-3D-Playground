@@ -8,6 +8,7 @@ import type { ControlUIType } from "@/types/project";
 import AmbientLightService from "./AmbientLightService";
 import HemisphereLightService from "./HemisphereLightService";
 import DirectionalLightService from "./DirectionalLightService";
+import PointLightService from "./PointLightService";
 
 class LightsManager implements LightsManagerType {
   private scene: THREE.Scene;
@@ -28,10 +29,12 @@ class LightsManager implements LightsManagerType {
     const ambientService = new AmbientLightService({ controlUI });
     const hemisphereService = new HemisphereLightService({ controlUI });
     const directionalService = new DirectionalLightService({ controlUI });
+    const pointService = new PointLightService({ controlUI });
 
     this.lightServiceMap.set(ambientService.name, ambientService);
     this.lightServiceMap.set(hemisphereService.name, hemisphereService);
     this.lightServiceMap.set(directionalService.name, directionalService);
+    this.lightServiceMap.set(pointService.name, pointService);
 
     const initLightService = this.lightServiceMap.get(initLight);
     if (!initLightService) {
@@ -42,11 +45,7 @@ class LightsManager implements LightsManagerType {
 
     [...this.lightServiceMap].forEach(([, service]) => {
       this.scene.add(service.light);
-      if (
-        "target" in service.light &&
-        service.light.target instanceof THREE.Object3D
-      )
-        this.scene.add(service.light.target);
+      if (service.light.target) this.scene.add(service.light.target);
       if (service.lightHelper) this.scene.add(service.lightHelper);
     });
   }
@@ -62,7 +61,6 @@ class LightsManager implements LightsManagerType {
         service.createControlUI();
       } else {
         service.invisible();
-        service.reset();
       }
     });
   }
@@ -71,6 +69,7 @@ class LightsManager implements LightsManagerType {
     if (this._lightService.name !== light) {
       const newLightService = this.lightServiceMap.get(light);
       if (newLightService) {
+        this._lightService.reset();
         this.activateServiceOnly(light);
         this._lightService = newLightService;
       }
@@ -86,11 +85,7 @@ class LightsManager implements LightsManagerType {
   dispose() {
     [...this.lightServiceMap].forEach(([, service]) => {
       this.scene.remove(service.light);
-      if (
-        "target" in service.light &&
-        service.light.target instanceof THREE.Object3D
-      )
-        this.scene.remove(service.light.target);
+      if (service.light.target) this.scene.remove(service.light.target);
       if (service.lightHelper) service.lightHelper.dispose();
     });
   }

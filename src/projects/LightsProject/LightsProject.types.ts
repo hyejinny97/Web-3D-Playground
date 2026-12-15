@@ -17,7 +17,7 @@ export interface ModelType {
 
 export interface LightServiceType {
   name: LightType;
-  light: THREE.Light;
+  light: THREE.Light & { target?: THREE.Object3D };
   lightHelper?: LightHelperType;
   createControlUI: () => void;
   reset: () => void;
