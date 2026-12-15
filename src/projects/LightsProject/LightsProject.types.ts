@@ -8,7 +8,7 @@ export type LightType = (typeof LIGHTS)[keyof typeof LIGHTS];
 
 export type LightHelperType = THREE.Object3D & {
   dispose: () => void;
-  update: () => void;
+  update?: () => void;
 };
 
 export interface ModelType {
@@ -37,6 +37,9 @@ export interface MatrixPropertyType {
   positionX: number;
   positionY: number;
   positionZ: number;
+  rotationX: number; // 단위: radian
+  rotationY: number; // 단위: radian
+  rotationZ: number; // 단위: radian
   targetX: number;
   targetY: number;
   targetZ: number;

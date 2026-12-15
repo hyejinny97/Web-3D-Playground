@@ -10,6 +10,8 @@ import HemisphereLightService from "./HemisphereLightService";
 import DirectionalLightService from "./DirectionalLightService";
 import PointLightService from "./PointLightService";
 import SpotLightService from "./SpotLightService";
+import RectAreaLightService from "./RectAreaLightService";
+import { LIGHTS } from "../LightsProject.constants";
 
 class LightsManager implements LightsManagerType {
   private scene: THREE.Scene;
@@ -32,12 +34,14 @@ class LightsManager implements LightsManagerType {
     const directionalService = new DirectionalLightService({ controlUI });
     const pointService = new PointLightService({ controlUI });
     const spotService = new SpotLightService({ controlUI });
+    const rectAreaService = new RectAreaLightService({ controlUI });
 
     this.lightServiceMap.set(ambientService.name, ambientService);
     this.lightServiceMap.set(hemisphereService.name, hemisphereService);
     this.lightServiceMap.set(directionalService.name, directionalService);
     this.lightServiceMap.set(pointService.name, pointService);
     this.lightServiceMap.set(spotService.name, spotService);
+    this.lightServiceMap.set(rectAreaService.name, rectAreaService);
 
     const initLightService = this.lightServiceMap.get(initLight);
     if (!initLightService) {
@@ -49,7 +53,13 @@ class LightsManager implements LightsManagerType {
     [...this.lightServiceMap].forEach(([, service]) => {
       this.scene.add(service.light);
       if (service.light.target) this.scene.add(service.light.target);
-      if (service.lightHelper) this.scene.add(service.lightHelper);
+      if (service.lightHelper) {
+        if (service.name === LIGHTS.rectArea) {
+          service.light.add(service.lightHelper);
+        } else {
+          this.scene.add(service.lightHelper);
+        }
+      }
     });
   }
 

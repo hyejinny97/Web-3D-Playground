@@ -74,6 +74,15 @@ abstract class LightService<
       case "positionZ":
         this._light.position.z = value;
         break;
+      case "rotationX":
+        this._light.rotation.x = value;
+        break;
+      case "rotationY":
+        this._light.rotation.y = value;
+        break;
+      case "rotationZ":
+        this._light.rotation.z = value;
+        break;
       case "targetX":
         if (this._light.target) {
           this._light.target.position.x = value;
@@ -159,6 +168,57 @@ abstract class LightService<
             update: (value) => this.updateMatrixProperty("positionZ", value),
           });
           break;
+        case "rotationX":
+          controlUIOptions.push({
+            type: "range",
+            label: "rotationX",
+            min: 0,
+            max: 360,
+            step: 1,
+            initValue: THREE.MathUtils.radToDeg(
+              this.defaultMatrixOptions.rotationX!,
+            ),
+            update: (value) =>
+              this.updateMatrixProperty(
+                "rotationX",
+                THREE.MathUtils.degToRad(value),
+              ),
+          });
+          break;
+        case "rotationY":
+          controlUIOptions.push({
+            type: "range",
+            label: "rotationY",
+            min: 0,
+            max: 360,
+            step: 1,
+            initValue: THREE.MathUtils.radToDeg(
+              this.defaultMatrixOptions.rotationY!,
+            ),
+            update: (value) =>
+              this.updateMatrixProperty(
+                "rotationY",
+                THREE.MathUtils.degToRad(value),
+              ),
+          });
+          break;
+        case "rotationZ":
+          controlUIOptions.push({
+            type: "range",
+            label: "rotationZ",
+            min: 0,
+            max: 360,
+            step: 1,
+            initValue: THREE.MathUtils.radToDeg(
+              this.defaultMatrixOptions.rotationZ!,
+            ),
+            update: (value) =>
+              this.updateMatrixProperty(
+                "rotationZ",
+                THREE.MathUtils.degToRad(value),
+              ),
+          });
+          break;
         case "targetX":
           controlUIOptions.push({
             type: "range",
@@ -222,7 +282,7 @@ abstract class LightService<
   }
 
   update() {
-    this._lightHelper?.update();
+    this._lightHelper?.update?.();
   }
 }
 
