@@ -37,6 +37,7 @@ import image_url_lion_buffalos from "@/assets/images/projects/lion_buffalos.png"
 import image_url_stone_path from "@/assets/images/projects/stone_path.png";
 import image_url_cameras from "@/assets/images/projects/cameras.png";
 import image_url_camera_controls from "@/assets/images/projects/camera_controls.png";
+import image_url_lights from "@/assets/images/projects/lights.png";
 
 export const BASIC_PROJECT: ProjectType = {
   id: "base",
@@ -337,6 +338,16 @@ const CAMERA_PROJECTS: ProjectType[] = [
   },
 ];
 
+const LIGHT_PROJECTS: ProjectType[] = [
+  {
+    id: "lights",
+    title: "Types of lights",
+    imageUrl: image_url_lights,
+    tags: [],
+    component: lazy(() => import("@/components/projects/LightsCanvas")),
+  },
+];
+
 export const ALL_PROJECTS = [
   BASIC_PROJECT,
   ...MODEL_PROJECTS,
@@ -344,6 +355,7 @@ export const ALL_PROJECTS = [
   ...PHYSICS_PROJECTS,
   ...GAME_AI_PROJECTS,
   ...CAMERA_PROJECTS,
+  ...LIGHT_PROJECTS,
 ];
 
 export const PROJECTS_BY_DOMAIN = [
@@ -352,4 +364,5 @@ export const PROJECTS_BY_DOMAIN = [
   { domain: "Physics", projects: PHYSICS_PROJECTS },
   { domain: "Game AI", projects: GAME_AI_PROJECTS },
   { domain: "Camera", projects: CAMERA_PROJECTS },
+  { domain: "Light", projects: LIGHT_PROJECTS },
 ];
