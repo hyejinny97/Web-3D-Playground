@@ -37,6 +37,7 @@ import image_url_lion_buffalos from "@/assets/images/projects/lion_buffalos.png"
 import image_url_stone_path from "@/assets/images/projects/stone_path.png";
 import image_url_cameras from "@/assets/images/projects/cameras.png";
 import image_url_camera_controls from "@/assets/images/projects/camera_controls.png";
+import image_url_lights from "@/assets/images/projects/lights.png";
 
 export const BASIC_PROJECT: ProjectType = {
   id: "base",
@@ -341,7 +342,7 @@ const LIGHT_PROJECTS: ProjectType[] = [
   {
     id: "lights",
     title: "Types of lights",
-    imageUrl: "",
+    imageUrl: image_url_lights,
     tags: [],
     component: lazy(() => import("@/components/projects/LightsCanvas")),
   },
