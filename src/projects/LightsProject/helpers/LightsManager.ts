@@ -9,6 +9,7 @@ import AmbientLightService from "./AmbientLightService";
 import HemisphereLightService from "./HemisphereLightService";
 import DirectionalLightService from "./DirectionalLightService";
 import PointLightService from "./PointLightService";
+import SpotLightService from "./SpotLightService";
 
 class LightsManager implements LightsManagerType {
   private scene: THREE.Scene;
@@ -30,11 +31,13 @@ class LightsManager implements LightsManagerType {
     const hemisphereService = new HemisphereLightService({ controlUI });
     const directionalService = new DirectionalLightService({ controlUI });
     const pointService = new PointLightService({ controlUI });
+    const spotService = new SpotLightService({ controlUI });
 
     this.lightServiceMap.set(ambientService.name, ambientService);
     this.lightServiceMap.set(hemisphereService.name, hemisphereService);
     this.lightServiceMap.set(directionalService.name, directionalService);
     this.lightServiceMap.set(pointService.name, pointService);
+    this.lightServiceMap.set(spotService.name, spotService);
 
     const initLightService = this.lightServiceMap.get(initLight);
     if (!initLightService) {

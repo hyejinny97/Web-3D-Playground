@@ -11,8 +11,8 @@ const DEFAULT_LIGHT_OPTIONS = {
 } as const;
 
 const DEFAULT_MATRIX_OPTIONS = {
-  positionX: PLANE_SIZE.width / 4,
-  positionY: SPHERE_RADIUS * 4,
+  positionX: PLANE_SIZE.width / 5,
+  positionY: SPHERE_RADIUS * 4.5,
   positionZ: PLANE_SIZE.height / 4,
 } as const;
 
