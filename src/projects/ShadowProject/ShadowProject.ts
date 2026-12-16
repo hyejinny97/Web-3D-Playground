@@ -1,16 +1,23 @@
 import BaseProject from "../BaseProject";
 import { RenderLoop } from "@/decorators/renderLoop";
 import Model from "./helpers/Model";
-import { PLANE_SIZE, SPHERE_RADIUS } from "./ShadowProject.constants";
+import { LIGHTS, PLANE_SIZE, SPHERE_RADIUS } from "./ShadowProject.constants";
 import DirectionalLightShadowService from "./helpers/DirectionalLightShadowService";
 import type { ConstructorProps } from "@/types/project";
+import type { LightType } from "./ShadowProject.types";
 
 @RenderLoop()
 class ShadowProject extends BaseProject {
+  declare private light: LightType;
   declare private lightShadowService: DirectionalLightShadowService;
 
   constructor({ canvasEl, controlUI }: Required<ConstructorProps>) {
     super({ canvasEl, controlUI });
+  }
+
+  init() {
+    this.light = LIGHTS.directional;
+    super.init();
   }
 
   setupRenderer() {
@@ -51,6 +58,10 @@ class ShadowProject extends BaseProject {
   setupModel() {
     const model = new Model();
     this.scene?.add(model.root);
+  }
+
+  changeLight(light: LightType) {
+    this.light = light;
   }
 
   update() {
