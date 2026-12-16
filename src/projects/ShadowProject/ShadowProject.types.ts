@@ -14,7 +14,7 @@ export type LightHelperType = THREE.Object3D & {
 
 export interface LightShadowServiceType {
   name: LightType;
-  light: THREE.Light;
+  light: THREE.Light & { shadow: THREE.LightShadow };
   lightHelper: LightHelperType;
   lightShadowCameraHelper: THREE.CameraHelper;
   createControlUI: () => void;
@@ -24,25 +24,20 @@ export interface LightShadowServiceType {
   update: () => void;
 }
 
-export interface DirectionalLightShadowServiceType extends LightShadowServiceType {
-  light: THREE.DirectionalLight;
-  lightHelper: THREE.DirectionalLightHelper;
-}
-
 export interface LightShadowOptionType {
   mapSize: number;
   radius: number;
 }
 
 export interface LightShadowCameraOptionType {
+  showHelper: boolean;
   near: number;
   far: number;
-  showCameraHelper: boolean;
 }
 
 export interface LightOptionType {
+  showHelper: boolean;
   positionX: number;
   positionY: number;
   positionZ: number;
-  showLightHelper: boolean;
 }

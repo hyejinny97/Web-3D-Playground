@@ -14,3 +14,21 @@ export const LIGHTS = {
   point: "PointLight",
   spot: "SpotLight",
 } as const;
+
+export const DEFAULT_SHADOW_OPTIONS = {
+  mapSize: Math.pow(2, 9),
+  radius: 1,
+} as const;
+
+export const DEFAULT_SHADOW_CAMERA_OPTIONS = {
+  showHelper: true,
+  near: 1,
+  far: 10,
+} as const;
+
+export const DEFAULT_LIGHT_OPTIONS = {
+  showHelper: true,
+  positionX: PLANE_SIZE.width / 5,
+  positionY: SPHERE_RADIUS * 6,
+  positionZ: -PLANE_SIZE.height / 6,
+} as const;
