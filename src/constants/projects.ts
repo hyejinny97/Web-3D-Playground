@@ -346,6 +346,13 @@ const LIGHT_PROJECTS: ProjectType[] = [
     tags: [],
     component: lazy(() => import("@/components/projects/LightsCanvas")),
   },
+  {
+    id: "shadow",
+    title: "Shadow",
+    imageUrl: "",
+    tags: [],
+    component: lazy(() => import("@/components/projects/ShadowCanvas")),
+  },
 ];
 
 export const ALL_PROJECTS = [
