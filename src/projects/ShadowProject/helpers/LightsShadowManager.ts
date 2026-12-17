@@ -7,6 +7,7 @@ import type {
 } from "../ShadowProject.types";
 import DirectionalLightShadowService from "./DirectionalLightShadowService";
 import PointLightShadowService from "./PointLightShadowService";
+import SpotLightShadowService from "./SpotLightShadowService";
 
 class LightsShadowManager implements LightsShadowManagerType {
   private scene: THREE.Scene;
@@ -26,9 +27,11 @@ class LightsShadowManager implements LightsShadowManagerType {
 
     const directionalService = new DirectionalLightShadowService({ controlUI });
     const pointService = new PointLightShadowService({ controlUI });
+    const spotService = new SpotLightShadowService({ controlUI });
 
     this.shadowServiceMap.set(directionalService.name, directionalService);
     this.shadowServiceMap.set(pointService.name, pointService);
+    this.shadowServiceMap.set(spotService.name, spotService);
 
     const initService = this.shadowServiceMap.get(initLight);
     if (!initService) {
