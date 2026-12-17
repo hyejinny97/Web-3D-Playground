@@ -2,14 +2,15 @@ import BaseProject from "../BaseProject";
 import { RenderLoop } from "@/decorators/renderLoop";
 import Model from "./helpers/Model";
 import { LIGHTS, PLANE_SIZE, SPHERE_RADIUS } from "./ShadowProject.constants";
-import DirectionalLightShadowService from "./helpers/DirectionalLightShadowService";
 import type { ConstructorProps } from "@/types/project";
 import type { LightType } from "./ShadowProject.types";
+import LightsShadowManager from "./helpers/LightsShadowManager";
 
 @RenderLoop()
 class ShadowProject extends BaseProject {
+  declare private model: Model;
   declare private light: LightType;
-  declare private lightShadowService: DirectionalLightShadowService;
+  declare private lightsShadowManager: LightsShadowManager;
 
   constructor({ canvasEl, controlUI }: Required<ConstructorProps>) {
     super({ canvasEl, controlUI });
@@ -45,37 +46,33 @@ class ShadowProject extends BaseProject {
   setupLight() {
     if (!this.controlUI || !this.scene) return;
 
-    this.lightShadowService = new DirectionalLightShadowService({
+    this.lightsShadowManager = new LightsShadowManager({
+      scene: this.scene,
       controlUI: this.controlUI,
+      initLight: this.light,
     });
-
-    this.lightShadowService.createControlUI();
-    this.scene.add(this.lightShadowService.light);
-    this.scene.add(this.lightShadowService.lightHelper);
-    this.scene.add(this.lightShadowService.lightShadowCameraHelper);
   }
 
   setupModel() {
-    const model = new Model();
-    this.scene?.add(model.root);
+    this.model = new Model();
+    this.scene?.add(this.model.root);
   }
 
   changeLight(light: LightType) {
     this.light = light;
+    this.lightsShadowManager.changeShadowService(light);
+
+    if (light === LIGHTS.point) this.model.showWall();
+    else this.model.hideWall();
   }
 
   update() {
-    this.lightShadowService.update();
+    this.lightsShadowManager.update();
   }
 
   dispose() {
     super.dispose();
-    this.lightShadowService.light.shadow.dispose();
-    this.lightShadowService.lightHelper.dispose();
-    this.lightShadowService.lightShadowCameraHelper.dispose();
-    this.scene?.remove(this.lightShadowService.light);
-    this.scene?.remove(this.lightShadowService.lightHelper);
-    this.scene?.remove(this.lightShadowService.lightShadowCameraHelper);
+    this.lightsShadowManager.dispose();
   }
 }
 

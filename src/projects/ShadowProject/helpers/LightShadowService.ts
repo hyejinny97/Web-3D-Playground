@@ -30,11 +30,13 @@ abstract class LightShadowService<
 
   protected abstract _light: L;
   protected abstract _lightHelper: H;
-  protected abstract _lightShadowCameraHelper: THREE.CameraHelper;
+  protected _lightShadowCameraHelper: THREE.CameraHelper | null = null;
 
-  protected defaultShadowOptions = DEFAULT_SHADOW_OPTIONS;
-  protected defaultShadowCameraOptions = DEFAULT_SHADOW_CAMERA_OPTIONS;
-  protected defaultLightOptions = DEFAULT_LIGHT_OPTIONS;
+  protected defaultShadowOptions: LightShadowOptionType =
+    DEFAULT_SHADOW_OPTIONS;
+  protected defaultShadowCameraOptions: LightShadowCameraOptionType =
+    DEFAULT_SHADOW_CAMERA_OPTIONS;
+  protected defaultLightOptions: LightOptionType = DEFAULT_LIGHT_OPTIONS;
 
   constructor({ controlUI }: { controlUI: ControlUIType }) {
     this.controlUI = controlUI;
@@ -52,7 +54,7 @@ abstract class LightShadowService<
     return this._lightHelper;
   }
 
-  get lightShadowCameraHelper(): Readonly<THREE.CameraHelper> {
+  get lightShadowCameraHelper(): Readonly<THREE.CameraHelper> | null {
     return this._lightShadowCameraHelper;
   }
 
@@ -97,8 +99,11 @@ abstract class LightShadowService<
   protected updateLightShadowCameraProperty<
     K extends keyof LightShadowCameraOptionType,
   >(name: K, value: LightShadowCameraOptionType[K]) {
+    if (value === undefined) return;
     if (typeof value === "boolean") {
-      this._lightShadowCameraHelper.visible = value;
+      if (this._lightShadowCameraHelper) {
+        this._lightShadowCameraHelper.visible = value;
+      }
       return;
     }
 
@@ -171,14 +176,19 @@ abstract class LightShadowService<
   }
 
   protected createLightShadowCameraControlUI() {
+    if (this.defaultShadowCameraOptions.showHelper) {
+      this.controlUI.add(this.groupName.camera, [
+        {
+          type: "checkbox",
+          label: "showHelper",
+          initValue: this.defaultShadowCameraOptions.showHelper,
+          update: (value) =>
+            this.updateLightShadowCameraProperty("showHelper", value),
+        },
+      ]);
+    }
+
     this.controlUI.add(this.groupName.camera, [
-      {
-        type: "checkbox",
-        label: "showHelper",
-        initValue: this.defaultShadowCameraOptions.showHelper,
-        update: (value) =>
-          this.updateLightShadowCameraProperty("showHelper", value),
-      },
       {
         type: "range",
         label: "near",
@@ -248,18 +258,24 @@ abstract class LightShadowService<
   visible() {
     this._light.visible = true;
     this._lightHelper.visible = true;
-    this._lightShadowCameraHelper.visible = true;
+    if (this._lightShadowCameraHelper) {
+      this._lightShadowCameraHelper.visible = true;
+    }
   }
 
   invisible() {
     this._light.visible = false;
     this._lightHelper.visible = false;
-    this._lightShadowCameraHelper.visible = false;
+    if (this._lightShadowCameraHelper) {
+      this._lightShadowCameraHelper.visible = false;
+    }
   }
 
   update() {
     this._lightHelper.update();
-    this._lightShadowCameraHelper.update();
+    if (this._lightShadowCameraHelper) {
+      this._lightShadowCameraHelper.update();
+    }
   }
 }
 

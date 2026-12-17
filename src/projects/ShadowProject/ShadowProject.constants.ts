@@ -32,3 +32,9 @@ export const DEFAULT_LIGHT_OPTIONS = {
   positionY: SPHERE_RADIUS * 6,
   positionZ: -PLANE_SIZE.height / 6,
 } as const;
+
+export const WALL_HEIGHT = DEFAULT_LIGHT_OPTIONS.positionY;
+
+export const MODEL_NAME = {
+  wall: "wall",
+} as const;
