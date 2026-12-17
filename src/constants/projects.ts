@@ -354,6 +354,13 @@ const LIGHT_PROJECTS: ProjectType[] = [
     tags: [],
     component: lazy(() => import("@/components/projects/ShadowCanvas")),
   },
+  {
+    id: "beam-projector",
+    title: "Beam Projector",
+    imageUrl: "",
+    tags: [],
+    component: lazy(() => import("@/components/projects/BeamProjectorCanvas")),
+  },
 ];
 
 export const ALL_PROJECTS = [
