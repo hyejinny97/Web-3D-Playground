@@ -38,6 +38,7 @@ import image_url_stone_path from "@/assets/images/projects/stone_path.png";
 import image_url_cameras from "@/assets/images/projects/cameras.png";
 import image_url_camera_controls from "@/assets/images/projects/camera_controls.png";
 import image_url_lights from "@/assets/images/projects/lights.png";
+import image_url_shadow from "@/assets/images/projects/shadow.png";
 
 export const BASIC_PROJECT: ProjectType = {
   id: "base",
@@ -349,7 +350,7 @@ const LIGHT_PROJECTS: ProjectType[] = [
   {
     id: "shadow",
     title: "Shadow",
-    imageUrl: "",
+    imageUrl: image_url_shadow,
     tags: [],
     component: lazy(() => import("@/components/projects/ShadowCanvas")),
   },
