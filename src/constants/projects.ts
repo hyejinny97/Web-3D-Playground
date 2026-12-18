@@ -39,6 +39,7 @@ import image_url_cameras from "@/assets/images/projects/cameras.png";
 import image_url_camera_controls from "@/assets/images/projects/camera_controls.png";
 import image_url_lights from "@/assets/images/projects/lights.png";
 import image_url_shadow from "@/assets/images/projects/shadow.png";
+import image_url_beam_projector from "@/assets/images/projects/beam_projector.png";
 
 export const BASIC_PROJECT: ProjectType = {
   id: "base",
@@ -353,6 +354,13 @@ const LIGHT_PROJECTS: ProjectType[] = [
     imageUrl: image_url_shadow,
     tags: [],
     component: lazy(() => import("@/components/projects/ShadowCanvas")),
+  },
+  {
+    id: "beam-projector",
+    title: "Beam Projector",
+    imageUrl: image_url_beam_projector,
+    tags: [TAGS.gltf],
+    component: lazy(() => import("@/components/projects/BeamProjectorCanvas")),
   },
 ];
 
