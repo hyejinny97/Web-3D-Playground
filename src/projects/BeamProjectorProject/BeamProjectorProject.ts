@@ -9,16 +9,24 @@ import SpotLightService from "./helpers/SpotLightService";
 
 type BeamProjectorProjectProps = Required<ConstructorProps> & {
   loadManager: LoadManagerType;
+  videoEl: HTMLVideoElement;
 };
 
 @RenderLoop()
 class BeamProjectorProject extends BaseProject {
+  private videoEl: HTMLVideoElement;
   private loadManager: LoadManagerType;
   private stopRender = false;
   declare private spotLightService: SpotLightService;
 
-  constructor({ canvasEl, controlUI, loadManager }: BeamProjectorProjectProps) {
+  constructor({
+    canvasEl,
+    videoEl,
+    controlUI,
+    loadManager,
+  }: BeamProjectorProjectProps) {
     super({ canvasEl, controlUI });
+    this.videoEl = videoEl;
     this.loadManager = loadManager;
     this.setupModel();
   }
@@ -59,28 +67,28 @@ class BeamProjectorProject extends BaseProject {
   }
 
   setupLight() {
-    const ambientLight = new THREE.AmbientLight("white", 0.8);
+    const ambientLight = new THREE.AmbientLight("white", 0.2);
     this.scene?.add(ambientLight);
-
-    if (this.controlUI && this.scene) {
-      this.spotLightService = new SpotLightService({
-        controlUI: this.controlUI,
-      });
-
-      this.scene.add(this.spotLightService.light);
-      this.scene.add(this.spotLightService.lightHelper);
-      this.spotLightService.createControlUI();
-    }
   }
 
   async setupModel() {
+    if (!this.controlUI || !this.scene) return;
     const loadingManager = this.generateLoadingManager();
-    const model = new Model({ loadingManager });
 
-    await model.init();
+    const model = new Model({ loadingManager });
+    this.spotLightService = new SpotLightService({
+      videoEl: this.videoEl,
+      loadingManager,
+      controlUI: this.controlUI,
+    });
+
+    await Promise.allSettled([model.init(), this.spotLightService.init()]);
     if (this.stopRender) return;
 
-    this.scene?.add(model.root);
+    this.scene.add(model.root);
+    this.scene.add(this.spotLightService.light);
+    this.scene.add(this.spotLightService.lightHelper);
+    this.spotLightService.createControlUI();
   }
 
   generateLoadingManager(): THREE.LoadingManager {

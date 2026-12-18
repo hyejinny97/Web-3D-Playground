@@ -2,11 +2,13 @@ import * as THREE from "three";
 import type {
   LightOptionType,
   SpotLightServiceType,
+  TextureType,
 } from "../BeamProjectorProject.types";
 import type { ControlUIType } from "@/types/project";
-import { PLANE_SIZE } from "../BeamProjectorProject.constants";
+import { PLANE_SIZE, TEXTURE_OPTIONS } from "../BeamProjectorProject.constants";
 
 const DEFAULT_LIGHT_OPTIONS = {
+  map: TEXTURE_OPTIONS[0].value,
   distance: 0,
   angle: Math.PI / 4,
   penumbra: 0,
@@ -19,14 +21,26 @@ const DEFAULT_LIGHT_OPTIONS = {
 const GROUP_NAME = "SpotLight" as const;
 
 class SpotLightService implements SpotLightServiceType {
+  private videoEl: HTMLVideoElement;
+  private loadingManager: THREE.LoadingManager;
   private controlUI: ControlUIType;
-  private _light = new THREE.SpotLight(undefined, 20);
+  private _light = new THREE.SpotLight(undefined, 100);
   private _lightHelper = new THREE.SpotLightHelper(this._light);
+  private textureMap: Map<TextureType, THREE.Texture> = new Map();
 
-  constructor({ controlUI }: { controlUI: ControlUIType }) {
+  constructor({
+    videoEl,
+    loadingManager,
+    controlUI,
+  }: {
+    videoEl: HTMLVideoElement;
+    loadingManager: THREE.LoadingManager;
+    controlUI: ControlUIType;
+  }) {
+    this.videoEl = videoEl;
+    this.loadingManager = loadingManager;
     this.controlUI = controlUI;
     this._light.castShadow = true;
-    this.initLight();
   }
 
   get light(): Readonly<THREE.SpotLight> {
@@ -35,6 +49,23 @@ class SpotLightService implements SpotLightServiceType {
 
   get lightHelper(): Readonly<THREE.SpotLightHelper> {
     return this._lightHelper;
+  }
+
+  async init() {
+    await this.loadTextures();
+    this.initLight();
+  }
+
+  private async loadTextures() {
+    const loader = new THREE.TextureLoader(this.loadingManager);
+    const imgTexture = await loader.loadAsync("/textures/galaxy.jpg");
+    imgTexture.colorSpace = THREE.SRGBColorSpace;
+    this.textureMap.set("galaxy", imgTexture);
+
+    if (this.videoEl.paused) this.videoEl.play();
+    const videoTexture = new THREE.VideoTexture(this.videoEl);
+    videoTexture.colorSpace = THREE.SRGBColorSpace;
+    this.textureMap.set("dreamy", videoTexture);
   }
 
   private initLight() {
@@ -48,35 +79,51 @@ class SpotLightService implements SpotLightServiceType {
     name: K,
     value: LightOptionType[K],
   ) {
-    if (typeof value === "boolean") {
-      if (name === "showHelper") this._lightHelper.visible = value;
-      return;
-    }
-
     switch (name) {
-      case "positionX":
-        this._light.position.x = value;
+      case "map": {
+        if (this.isTexture(value)) {
+          const texture = this.textureMap.get(value);
+          if (texture) this._light.map = texture;
+        }
         break;
-      case "positionY":
-        this._light.position.y = value;
-        break;
-      case "positionZ":
-        this._light.position.z = value;
-        break;
+      }
       case "distance":
-        this._light.distance = value;
+        if (this.isNumber(value)) this._light.distance = value;
         break;
       case "angle":
-        this._light.angle = value;
+        if (this.isNumber(value)) this._light.angle = value;
         break;
       case "penumbra":
-        this._light.penumbra = value;
+        if (this.isNumber(value)) this._light.penumbra = value;
+        break;
+      case "positionX":
+        if (this.isNumber(value)) this._light.position.x = value;
+        break;
+      case "positionY":
+        if (this.isNumber(value)) this._light.position.y = value;
+        break;
+      case "positionZ":
+        if (this.isNumber(value)) this._light.position.z = value;
+        break;
+      case "showHelper":
+        if (this.isBoolean(value)) this._lightHelper.visible = value;
         break;
     }
   }
 
   createControlUI() {
     this.controlUI.add(GROUP_NAME, [
+      {
+        type: "select",
+        label: "map",
+        options: TEXTURE_OPTIONS as unknown as {
+          label: string;
+          value: string | number;
+        }[],
+        initValue: DEFAULT_LIGHT_OPTIONS.map,
+        update: (value) =>
+          this.updateLightProperty("map", value as TextureType),
+      },
       {
         type: "range",
         label: "distance",
@@ -148,6 +195,20 @@ class SpotLightService implements SpotLightServiceType {
 
   update() {
     this._lightHelper.update();
+  }
+
+  private isBoolean(val: unknown): val is boolean {
+    return typeof val === "boolean";
+  }
+
+  private isNumber(val: unknown): val is number {
+    return typeof val === "number";
+  }
+
+  private isTexture(val: unknown): val is TextureType {
+    return TEXTURE_OPTIONS.map((option) => option.value).some(
+      (value) => value === val,
+    );
   }
 }
 

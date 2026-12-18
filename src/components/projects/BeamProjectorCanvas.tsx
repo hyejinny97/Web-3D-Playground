@@ -7,12 +7,14 @@ import useControl from "@/hooks/useControl";
 
 const BeamProjectorCanvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const videoElRef = useRef<HTMLVideoElement>(null);
   const { isLoading, progress, loadStart, loading, loadComplete } = useLoad();
   const { add, remove, removeGroup, clearAll } = useControl();
 
   useLayoutEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    const videoEl = videoElRef.current;
+    if (!container || !videoEl) return;
 
     const canvasEl = document.createElement("canvas");
     canvasEl.className = "w-full h-full";
@@ -21,6 +23,7 @@ const BeamProjectorCanvas = () => {
 
     const project: Project = new BeamProjectorProject({
       canvasEl,
+      videoEl,
       controlUI: { add, remove, removeGroup, clearAll },
       loadManager: {
         onStart: loadStart,
@@ -40,6 +43,9 @@ const BeamProjectorCanvas = () => {
   return (
     <div ref={containerRef} className="relative w-full h-full">
       {isLoading && <Loading progress={progress} helpText="Loading files..." />}
+      <video ref={videoElRef} autoPlay muted loop className="hidden">
+        <source src="/video/dreamy.mp4" type="video/mp4" />
+      </video>
     </div>
   );
 };
