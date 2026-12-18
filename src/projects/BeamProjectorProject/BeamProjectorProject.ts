@@ -5,8 +5,9 @@ import { RenderLoop } from "@/decorators/renderLoop";
 import type { LoadManagerType } from "./BeamProjectorProject.types";
 import Model from "./helpers/Model";
 import { PLANE_SIZE } from "./BeamProjectorProject.constants";
+import SpotLightService from "./helpers/SpotLightService";
 
-type BeamProjectorProjectProps = ConstructorProps & {
+type BeamProjectorProjectProps = Required<ConstructorProps> & {
   loadManager: LoadManagerType;
 };
 
@@ -14,9 +15,10 @@ type BeamProjectorProjectProps = ConstructorProps & {
 class BeamProjectorProject extends BaseProject {
   private loadManager: LoadManagerType;
   private stopRender = false;
+  declare private spotLightService: SpotLightService;
 
-  constructor({ canvasEl, loadManager }: BeamProjectorProjectProps) {
-    super({ canvasEl });
+  constructor({ canvasEl, controlUI, loadManager }: BeamProjectorProjectProps) {
+    super({ canvasEl, controlUI });
     this.loadManager = loadManager;
     this.setupModel();
   }
@@ -35,7 +37,7 @@ class BeamProjectorProject extends BaseProject {
     if (this.camera) {
       this.camera.position.set(
         0,
-        PLANE_SIZE.height / 3,
+        PLANE_SIZE.height / 2,
         PLANE_SIZE.height / 2 + PLANE_SIZE.width ** 0.5,
       );
     }
@@ -44,14 +46,24 @@ class BeamProjectorProject extends BaseProject {
   setupControls() {
     super.setupControls();
     if (this.controls) {
-      this.controls.target.set(0, PLANE_SIZE.height / 3, 0);
+      this.controls.target.set(0, PLANE_SIZE.height / 2.5, 0);
       this.controls.update();
     }
   }
 
   setupLight() {
-    const ambientLight = new THREE.AmbientLight("white", 0.2);
+    const ambientLight = new THREE.AmbientLight("white", 0.8);
     this.scene?.add(ambientLight);
+
+    if (this.controlUI && this.scene) {
+      this.spotLightService = new SpotLightService({
+        controlUI: this.controlUI,
+      });
+
+      this.scene.add(this.spotLightService.light);
+      this.scene.add(this.spotLightService.lightHelper);
+      this.spotLightService.createControlUI();
+    }
   }
 
   async setupModel() {
@@ -75,9 +87,15 @@ class BeamProjectorProject extends BaseProject {
     return manager;
   }
 
+  update() {
+    this.spotLightService.update();
+  }
+
   dispose() {
     super.dispose();
     this.stopRender = true;
+    this.spotLightService.lightHelper.dispose();
+    this.spotLightService.reset();
   }
 }
 

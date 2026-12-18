@@ -3,10 +3,12 @@ import BeamProjectorProject from "@/projects/BeamProjectorProject";
 import type { Project } from "@/types/project";
 import useLoad from "@/hooks/useLoading";
 import Loading from "../Loading";
+import useControl from "@/hooks/useControl";
 
 const BeamProjectorCanvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { isLoading, progress, loadStart, loading, loadComplete } = useLoad();
+  const { add, remove, removeGroup, clearAll } = useControl();
 
   useLayoutEffect(() => {
     const container = containerRef.current;
@@ -19,6 +21,7 @@ const BeamProjectorCanvas = () => {
 
     const project: Project = new BeamProjectorProject({
       canvasEl,
+      controlUI: { add, remove, removeGroup, clearAll },
       loadManager: {
         onStart: loadStart,
         onProgress: loading,
@@ -32,7 +35,7 @@ const BeamProjectorCanvas = () => {
       project.dispose();
       container.removeChild(canvasEl);
     };
-  }, [loadStart, loading, loadComplete]);
+  }, [add, remove, removeGroup, clearAll, loadStart, loading, loadComplete]);
 
   return (
     <div ref={containerRef} className="relative w-full h-full">
