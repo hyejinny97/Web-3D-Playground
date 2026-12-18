@@ -22,6 +22,11 @@ class Model implements ModelType {
 
     const SCALE_SIZE = 1500;
     gltf.scene.scale.set(SCALE_SIZE, SCALE_SIZE, SCALE_SIZE);
+
+    this.applyFnToChildren(gltf.scene, (obj: THREE.Object3D) => {
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+    });
     this.root.add(gltf.scene);
   }
 
@@ -34,7 +39,18 @@ class Model implements ModelType {
     const mesh = new THREE.Mesh(geometry, material);
 
     mesh.rotateX(-Math.PI / 2);
+    mesh.receiveShadow = true;
     this.root.add(mesh);
+  }
+
+  private applyFnToChildren(
+    obj: THREE.Object3D,
+    callbackFn: (obj: THREE.Object3D) => void,
+  ) {
+    callbackFn(obj);
+    obj.children.forEach((el) => {
+      this.applyFnToChildren(el, callbackFn);
+    });
   }
 }
 

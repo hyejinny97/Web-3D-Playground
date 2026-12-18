@@ -25,6 +25,7 @@ class SpotLightService implements SpotLightServiceType {
 
   constructor({ controlUI }: { controlUI: ControlUIType }) {
     this.controlUI = controlUI;
+    this._light.castShadow = true;
     this.initLight();
   }
 

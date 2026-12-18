@@ -32,6 +32,13 @@ class BeamProjectorProject extends BaseProject {
     this.setupResizeObserver();
   }
 
+  setupRenderer() {
+    super.setupRenderer();
+    if (this.renderer) {
+      this.renderer.shadowMap.enabled = true;
+    }
+  }
+
   setupCamera() {
     super.setupCamera();
     if (this.camera) {
