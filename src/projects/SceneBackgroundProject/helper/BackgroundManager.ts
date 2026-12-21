@@ -14,6 +14,8 @@ class BackgroundManager implements BackgroundManagerType {
     Map<Omit<BackgroundType, typeof BACKGROUND.color>, THREE.Texture> =
     new Map();
   declare private _background: BackgroundType;
+  private cubePMREMTarget: THREE.WebGLRenderTarget | null = null;
+  private cubeEnvironment: THREE.Texture | null = null;
 
   constructor({
     scene,
@@ -35,6 +37,7 @@ class BackgroundManager implements BackgroundManagerType {
 
   async init() {
     await this.loadTextures();
+    this.setupCubeEnvironment();
   }
 
   private async loadTextures() {
@@ -66,6 +69,19 @@ class BackgroundManager implements BackgroundManagerType {
     this.backgroundMap.set(BACKGROUND.rectMap, hdrTexture);
   }
 
+  private setupCubeEnvironment() {
+    const cubeTexture = this.backgroundMap.get(BACKGROUND.cubeMap);
+    if (!cubeTexture || !(cubeTexture instanceof THREE.CubeTexture)) return;
+
+    const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
+    pmremGenerator.compileCubemapShader();
+
+    this.cubePMREMTarget = pmremGenerator.fromCubemap(cubeTexture);
+    this.cubeEnvironment = this.cubePMREMTarget.texture;
+
+    pmremGenerator.dispose();
+  }
+
   private reset() {
     this.scene.background = null;
     this.scene.environment = null;
@@ -87,7 +103,7 @@ class BackgroundManager implements BackgroundManagerType {
         break;
       case BACKGROUND.cubeMap:
         this.scene.background = bg;
-        this.scene.environment = bg;
+        this.scene.environment = this.cubeEnvironment || bg;
         break;
       case BACKGROUND.rectMap:
         this.scene.background = bg;
@@ -96,6 +112,10 @@ class BackgroundManager implements BackgroundManagerType {
         this.renderer.toneMappingExposure = 1.5;
         break;
     }
+  }
+
+  dispose() {
+    this.cubePMREMTarget?.dispose();
   }
 }
 

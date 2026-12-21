@@ -95,6 +95,7 @@ class SceneBackgroundProject extends BaseProject {
 
   dispose() {
     super.dispose();
+    this.backgroundManager.dispose();
     this.stopRender = true;
   }
 }
