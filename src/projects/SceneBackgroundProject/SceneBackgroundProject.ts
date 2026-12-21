@@ -18,8 +18,9 @@ type SceneBackgroundProjectProps = ConstructorProps & {
 @RenderLoop()
 class SceneBackgroundProject extends BaseProject {
   private loadManager: LoadManagerType;
-  declare private backgroundManager: BackgroundManager;
   private background: BackgroundType;
+  declare private backgroundManager: BackgroundManager;
+  declare private model: Model;
   private stopRender = false;
 
   constructor({ canvasEl, loadManager }: SceneBackgroundProjectProps) {
@@ -38,11 +39,6 @@ class SceneBackgroundProject extends BaseProject {
     this.setupResizeObserver();
   }
 
-  setupLight() {
-    const ambientLight = new THREE.AmbientLight("white", 0.5);
-    this.scene?.add(ambientLight);
-  }
-
   setupScene() {
     super.setupScene();
     if (!this.scene || !this.renderer) return;
@@ -52,7 +48,6 @@ class SceneBackgroundProject extends BaseProject {
       scene: this.scene,
       renderer: this.renderer,
       loadingManager,
-      initBackground: this.background,
     });
   }
 
@@ -60,11 +55,13 @@ class SceneBackgroundProject extends BaseProject {
     await this.backgroundManager.init();
     if (this.stopRender) return;
 
-    const model = new Model();
-    this.scene?.add(model.root);
+    this.model = new Model();
+    this.scene?.add(this.model.root);
 
     const zoomHelper = new CameraZoomHelper(this.camera!);
     zoomHelper.fit({ obj: this.scene!, margin: 0.5 });
+
+    this.changeBackground(this.background);
   }
 
   generateLoadingManager(): THREE.LoadingManager {
@@ -76,6 +73,24 @@ class SceneBackgroundProject extends BaseProject {
     );
     manager.onStart = onStart;
     return manager;
+  }
+
+  changeBackground(background: BackgroundType) {
+    if (!this.model) return;
+
+    this.background = background;
+    this.backgroundManager.setBackground(background);
+
+    switch (background) {
+      case BACKGROUND.color:
+      case BACKGROUND.simpleMap:
+        this.model.addEmissiveToGoldSphere();
+        break;
+      case BACKGROUND.cubeMap:
+      case BACKGROUND.rectMap:
+        this.model.removeEmissiveToGoldSphere();
+        break;
+    }
   }
 
   dispose() {

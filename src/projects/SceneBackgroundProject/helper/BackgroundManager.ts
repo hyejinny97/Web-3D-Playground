@@ -19,17 +19,14 @@ class BackgroundManager implements BackgroundManagerType {
     scene,
     renderer,
     loadingManager,
-    initBackground,
   }: {
     scene: THREE.Scene;
     renderer: THREE.WebGLRenderer;
     loadingManager: THREE.LoadingManager;
-    initBackground: BackgroundType;
   }) {
     this.scene = scene;
     this.renderer = renderer;
     this.loadingManager = loadingManager;
-    this._background = initBackground;
   }
 
   get background() {
@@ -38,7 +35,6 @@ class BackgroundManager implements BackgroundManagerType {
 
   async init() {
     await this.loadTextures();
-    this.setBackground(this._background);
   }
 
   private async loadTextures() {

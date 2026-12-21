@@ -11,6 +11,8 @@ export interface LoadManagerType {
 
 export interface ModelType {
   root: THREE.Object3D;
+  addEmissiveToGoldSphere: () => void;
+  removeEmissiveToGoldSphere: () => void;
 }
 
 export interface BackgroundManagerType {
