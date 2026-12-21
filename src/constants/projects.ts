@@ -364,6 +364,18 @@ const LIGHT_PROJECTS: ProjectType[] = [
   },
 ];
 
+const SCENE_PROJECTS: ProjectType[] = [
+  {
+    id: "scene-background",
+    title: "Scene Background",
+    imageUrl: "",
+    tags: [],
+    component: lazy(
+      () => import("@/components/projects/SceneBackgroundCanvas"),
+    ),
+  },
+];
+
 export const ALL_PROJECTS = [
   BASIC_PROJECT,
   ...MODEL_PROJECTS,
@@ -372,6 +384,7 @@ export const ALL_PROJECTS = [
   ...GAME_AI_PROJECTS,
   ...CAMERA_PROJECTS,
   ...LIGHT_PROJECTS,
+  ...SCENE_PROJECTS,
 ];
 
 export const PROJECTS_BY_DOMAIN = [
@@ -381,4 +394,5 @@ export const PROJECTS_BY_DOMAIN = [
   { domain: "Game AI", projects: GAME_AI_PROJECTS },
   { domain: "Camera", projects: CAMERA_PROJECTS },
   { domain: "Light", projects: LIGHT_PROJECTS },
+  { domain: "Scene", projects: SCENE_PROJECTS },
 ];
