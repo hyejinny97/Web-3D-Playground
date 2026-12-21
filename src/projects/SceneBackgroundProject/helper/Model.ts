@@ -45,7 +45,7 @@ class Model implements ModelType {
     const goldSphere = this.root.getObjectByName(SPHERE_NAME.gold);
     if (!goldSphere || !(goldSphere instanceof THREE.Mesh)) return;
 
-    goldSphere.material.emissive = new THREE.Color("#ffea00");
+    goldSphere.material.emissive.set("#ffea00");
     goldSphere.material.emissiveIntensity = 0.5;
   }
 
@@ -53,8 +53,8 @@ class Model implements ModelType {
     const goldSphere = this.root.getObjectByName(SPHERE_NAME.gold);
     if (!goldSphere || !(goldSphere instanceof THREE.Mesh)) return;
 
-    goldSphere.material.emissive = null;
-    goldSphere.material.emissiveIntensity = null;
+    goldSphere.material.emissive.setHex(0x000000);
+    goldSphere.material.emissiveIntensity = 0;
   }
 }
 
