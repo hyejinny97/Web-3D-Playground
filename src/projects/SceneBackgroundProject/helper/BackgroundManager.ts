@@ -1,0 +1,106 @@
+import * as THREE from "three";
+import { HDRLoader } from "three/examples/jsm/Addons.js";
+import type {
+  BackgroundManagerType,
+  BackgroundType,
+} from "../SceneBackgroundProject.types";
+import { BACKGROUND } from "../SceneBackgroundProject.constants";
+
+class BackgroundManager implements BackgroundManagerType {
+  private scene: THREE.Scene;
+  private renderer: THREE.WebGLRenderer;
+  private loadingManager: THREE.LoadingManager;
+  private backgroundMap: Map<typeof BACKGROUND.color, THREE.Color> &
+    Map<Omit<BackgroundType, typeof BACKGROUND.color>, THREE.Texture> =
+    new Map();
+  declare private _background: BackgroundType;
+
+  constructor({
+    scene,
+    renderer,
+    loadingManager,
+    initBackground,
+  }: {
+    scene: THREE.Scene;
+    renderer: THREE.WebGLRenderer;
+    loadingManager: THREE.LoadingManager;
+    initBackground: BackgroundType;
+  }) {
+    this.scene = scene;
+    this.renderer = renderer;
+    this.loadingManager = loadingManager;
+    this._background = initBackground;
+  }
+
+  get background() {
+    return this._background;
+  }
+
+  async init() {
+    await this.loadTextures();
+    this.setBackground(this._background);
+  }
+
+  private async loadTextures() {
+    const loader = new THREE.TextureLoader(this.loadingManager);
+    const cubeLoader = new THREE.CubeTextureLoader(this.loadingManager).setPath(
+      "textures/building-cube-maps/",
+    );
+    const hdrLoader = new HDRLoader(this.loadingManager);
+
+    const [simpleTexture, cubeTexture, hdrTexture] = await Promise.all([
+      loader.loadAsync("textures/autumn_forest.jpg"),
+      cubeLoader.loadAsync([
+        "posx.jpg",
+        "negx.jpg",
+        "posy.jpg",
+        "negy.jpg",
+        "posz.jpg",
+        "negz.jpg",
+      ]),
+      hdrLoader.loadAsync("textures/valley.hdr"),
+    ]);
+    simpleTexture.colorSpace = THREE.SRGBColorSpace;
+    cubeTexture.colorSpace = THREE.SRGBColorSpace;
+    hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
+
+    this.backgroundMap.set(BACKGROUND.color, new THREE.Color("#049ef4"));
+    this.backgroundMap.set(BACKGROUND.simpleMap, simpleTexture);
+    this.backgroundMap.set(BACKGROUND.cubeMap, cubeTexture);
+    this.backgroundMap.set(BACKGROUND.rectMap, hdrTexture);
+  }
+
+  private reset() {
+    this.scene.background = null;
+    this.scene.environment = null;
+    this.renderer.toneMapping = THREE.NoToneMapping;
+    this.renderer.toneMappingExposure = 1;
+  }
+
+  setBackground(type: BackgroundType) {
+    const bg = this.backgroundMap.get(type);
+    if (!bg) return;
+
+    this._background = type;
+    this.reset();
+
+    switch (type) {
+      case BACKGROUND.color:
+      case BACKGROUND.simpleMap:
+        this.scene.background = bg;
+        break;
+      case BACKGROUND.cubeMap:
+        this.scene.background = bg;
+        this.scene.environment = bg;
+        break;
+      case BACKGROUND.rectMap:
+        this.scene.background = bg;
+        this.scene.environment = bg;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.5;
+        break;
+    }
+  }
+}
+
+export default BackgroundManager;

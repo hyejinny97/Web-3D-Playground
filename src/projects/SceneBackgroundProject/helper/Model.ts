@@ -7,13 +7,13 @@ class Model implements ModelType {
   root = new THREE.Object3D();
 
   constructor() {
-    this.createYellowSphere();
+    this.createGoldSphere();
     this.createTransparentSphere();
   }
 
-  private createYellowSphere() {
+  private createGoldSphere() {
     const material = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("yellow"),
+      color: new THREE.Color("#ffea00"),
       roughness: 0,
       metalness: 1,
     });
