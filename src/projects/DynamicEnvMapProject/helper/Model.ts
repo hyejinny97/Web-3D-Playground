@@ -1,6 +1,10 @@
 import * as THREE from "three";
 import type { ModelType } from "../DynamicEnvMapProject.types";
-import { BALL_RADIUS } from "../DynamicEnvMapProject.constants";
+import {
+  BALL_NAME,
+  BALL_POSITION_X,
+  BALL_RADIUS,
+} from "../DynamicEnvMapProject.constants";
 
 class Model implements ModelType {
   private ballGeo = new THREE.SphereGeometry(BALL_RADIUS);
@@ -19,8 +23,9 @@ class Model implements ModelType {
     });
     const greenBall = new THREE.Mesh(this.ballGeo, material);
 
+    greenBall.name = BALL_NAME.green;
+    greenBall.position.set(-BALL_POSITION_X, 0, 0);
     this.root.add(greenBall);
-    greenBall.position.set(-BALL_RADIUS * 2, 0, 0);
   }
 
   private createGoldBall() {
@@ -31,8 +36,9 @@ class Model implements ModelType {
     });
     const goldBall = new THREE.Mesh(this.ballGeo, material);
 
+    goldBall.name = BALL_NAME.gold;
+    goldBall.position.set(BALL_POSITION_X, 0, 0);
     this.root.add(goldBall);
-    goldBall.position.set(BALL_RADIUS * 2, 0, 0);
   }
 }
 

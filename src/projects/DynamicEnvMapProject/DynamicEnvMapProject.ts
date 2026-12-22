@@ -6,6 +6,7 @@ import CameraZoomHelper from "@/helpers/CameraZoomHelper";
 import type { ConstructorProps } from "@/types/project";
 import type { LoadManagerType } from "./DynamicEnvMapProject.types";
 import { HDRLoader } from "three/examples/jsm/Addons.js";
+import { BALL_NAME, BALL_POSITION_X } from "./DynamicEnvMapProject.constants";
 
 type DynamicEnvMapProjectProps = ConstructorProps & {
   loadManager: LoadManagerType;
@@ -15,6 +16,7 @@ type DynamicEnvMapProjectProps = ConstructorProps & {
 class DynamicEnvMapProject extends BaseProject {
   private loadManager: LoadManagerType;
   private stopRender = false;
+  declare private model: Model;
 
   constructor({ canvasEl, loadManager }: DynamicEnvMapProjectProps) {
     super({ canvasEl });
@@ -48,8 +50,8 @@ class DynamicEnvMapProject extends BaseProject {
   }
 
   setupModel() {
-    const model = new Model();
-    this.scene?.add(model.root);
+    this.model = new Model();
+    this.scene?.add(this.model.root);
 
     const zoomHelper = new CameraZoomHelper(this.camera!);
     zoomHelper.fit({ obj: this.scene!, margin: 0.5 });
@@ -64,6 +66,18 @@ class DynamicEnvMapProject extends BaseProject {
     );
     manager.onStart = onStart;
     return manager;
+  }
+
+  moveGoldBall(time: number) {
+    const goldBall = this.model.root?.getObjectByName(BALL_NAME.gold);
+    if (!goldBall) return;
+
+    time *= 0.001; // 단위: s
+    goldBall.position.x = (1 + Math.sin(time)) * BALL_POSITION_X * 0.5;
+  }
+
+  update(time: number) {
+    this.moveGoldBall(time);
   }
 
   dispose() {
