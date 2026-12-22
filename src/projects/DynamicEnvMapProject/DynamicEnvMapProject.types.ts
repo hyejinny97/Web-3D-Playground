@@ -6,6 +6,8 @@ export interface LoadManagerType {
   onLoad: () => void;
 }
 
-export interface ModelType {
-  root: THREE.Object3D;
+export interface MirrorBallType {
+  model: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
+  cubeCamera: THREE.CubeCamera;
+  update: (renderer: THREE.WebGLRenderer, scene: THREE.Scene) => void;
 }
