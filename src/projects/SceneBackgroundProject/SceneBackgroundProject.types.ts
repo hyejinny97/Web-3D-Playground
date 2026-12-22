@@ -19,5 +19,6 @@ export interface BackgroundManagerType {
   background: BackgroundType;
   init: () => void;
   setBackground: (type: BackgroundType) => void;
+  coverSimpleMap: () => void;
   dispose: () => void;
 }

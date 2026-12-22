@@ -9,6 +9,7 @@ import { BACKGROUND } from "../SceneBackgroundProject.constants";
 class BackgroundManager implements BackgroundManagerType {
   private scene: THREE.Scene;
   private renderer: THREE.WebGLRenderer;
+  private canvasEl: HTMLCanvasElement;
   private loadingManager: THREE.LoadingManager;
   private backgroundMap: Map<typeof BACKGROUND.color, THREE.Color> &
     Map<Omit<BackgroundType, typeof BACKGROUND.color>, THREE.Texture> =
@@ -20,14 +21,17 @@ class BackgroundManager implements BackgroundManagerType {
   constructor({
     scene,
     renderer,
+    canvasEl,
     loadingManager,
   }: {
     scene: THREE.Scene;
     renderer: THREE.WebGLRenderer;
+    canvasEl: HTMLCanvasElement;
     loadingManager: THREE.LoadingManager;
   }) {
     this.scene = scene;
     this.renderer = renderer;
+    this.canvasEl = canvasEl;
     this.loadingManager = loadingManager;
   }
 
@@ -98,8 +102,11 @@ class BackgroundManager implements BackgroundManagerType {
 
     switch (type) {
       case BACKGROUND.color:
+        this.scene.background = bg;
+        break;
       case BACKGROUND.simpleMap:
         this.scene.background = bg;
+        this.coverSimpleMap();
         break;
       case BACKGROUND.cubeMap:
         this.scene.background = bg;
@@ -112,6 +119,23 @@ class BackgroundManager implements BackgroundManagerType {
         this.renderer.toneMappingExposure = 1.5;
         break;
     }
+  }
+
+  coverSimpleMap() {
+    const simpleMap = this.backgroundMap.get(BACKGROUND.simpleMap);
+    if (!(simpleMap && simpleMap.image instanceof HTMLImageElement)) return;
+
+    const canvasAspect = this.canvasEl.clientWidth / this.canvasEl.clientHeight;
+    const imageAspect = simpleMap.image
+      ? simpleMap.image.width / simpleMap.image.height
+      : 1;
+    const aspect = imageAspect / canvasAspect;
+
+    simpleMap.offset.x = aspect > 1 ? (1 - 1 / aspect) / 2 : 0;
+    simpleMap.repeat.x = aspect > 1 ? 1 / aspect : 1;
+
+    simpleMap.offset.y = aspect > 1 ? 0 : (1 - aspect) / 2;
+    simpleMap.repeat.y = aspect > 1 ? 1 : aspect;
   }
 
   dispose() {

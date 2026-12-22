@@ -47,6 +47,7 @@ class SceneBackgroundProject extends BaseProject {
     this.backgroundManager = new BackgroundManager({
       scene: this.scene,
       renderer: this.renderer,
+      canvasEl: this.canvasEl,
       loadingManager,
     });
   }
@@ -90,6 +91,13 @@ class SceneBackgroundProject extends BaseProject {
       case BACKGROUND.rectMap:
         this.model.removeEmissiveToGoldSphere();
         break;
+    }
+  }
+
+  handleResizeEvent() {
+    super.handleResizeEvent();
+    if (this.background === BACKGROUND.simpleMap) {
+      this.backgroundManager.coverSimpleMap();
     }
   }
 
