@@ -40,6 +40,7 @@ import image_url_camera_controls from "@/assets/images/projects/camera_controls.
 import image_url_lights from "@/assets/images/projects/lights.png";
 import image_url_shadow from "@/assets/images/projects/shadow.png";
 import image_url_beam_projector from "@/assets/images/projects/beam_projector.png";
+import image_url_scene_background from "@/assets/images/projects/scene_background.png";
 
 export const BASIC_PROJECT: ProjectType = {
   id: "base",
@@ -368,7 +369,7 @@ const SCENE_PROJECTS: ProjectType[] = [
   {
     id: "scene-background",
     title: "Scene Background",
-    imageUrl: "",
+    imageUrl: image_url_scene_background,
     tags: [],
     component: lazy(
       () => import("@/components/projects/SceneBackgroundCanvas"),
