@@ -375,6 +375,13 @@ const SCENE_PROJECTS: ProjectType[] = [
       () => import("@/components/projects/SceneBackgroundCanvas"),
     ),
   },
+  {
+    id: "dynamic-environment-map",
+    title: "Dynamic Environment Map",
+    imageUrl: "",
+    tags: [],
+    component: lazy(() => import("@/components/projects/DynamicEnvMapCanvas")),
+  },
 ];
 
 export const ALL_PROJECTS = [
