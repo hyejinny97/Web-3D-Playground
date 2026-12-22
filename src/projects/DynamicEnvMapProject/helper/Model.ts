@@ -13,7 +13,7 @@ class Model implements ModelType {
 
   private createGreenBall() {
     const material = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("green"),
+      color: new THREE.Color("#03fc6b"),
       roughness: 0,
       metalness: 1,
     });
