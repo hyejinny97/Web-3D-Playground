@@ -8,3 +8,8 @@ export const TORUS_RADIUS = {
 export const CONE_RADIUS = 0.5 as const;
 
 export const MODEL_GAP = 1 as const;
+
+export const FOGS = {
+  fog1: "Fog",
+  fog2: "FogExp2",
+} as const;

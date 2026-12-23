@@ -2,10 +2,28 @@ import BaseProject from "../BaseProject";
 import { RenderLoop } from "@/decorators/renderLoop";
 import Model from "./helper/Model";
 import CameraZoomHelper from "@/helpers/CameraZoomHelper";
+import Fog1Service from "./helper/Fog1Service";
+import type { ConstructorProps } from "@/types/project";
 
 @RenderLoop()
 class FogsProject extends BaseProject {
   declare private model: Model;
+  declare private fog1Service: Fog1Service;
+
+  constructor({ canvasEl, controlUI }: Required<ConstructorProps>) {
+    super({ canvasEl, controlUI });
+  }
+
+  setupScene() {
+    super.setupScene();
+    if (!this.scene || !this.controlUI) return;
+
+    this.fog1Service = new Fog1Service({ controlUI: this.controlUI });
+    this.fog1Service.createControlUI();
+
+    this.scene.fog = this.fog1Service.fog;
+    this.scene.background = this.fog1Service.fog.color;
+  }
 
   setupModel() {
     this.model = new Model();
@@ -17,6 +35,14 @@ class FogsProject extends BaseProject {
 
   update(time: number) {
     this.model?.update(time);
+    if (this.scene && this.fog1Service) {
+      this.scene.background = this.fog1Service.fog.color;
+    }
+  }
+
+  dispose() {
+    super.dispose();
+    this.fog1Service.reset();
   }
 }
 
