@@ -171,6 +171,13 @@ const MODEL_PROJECTS: ProjectType[] = [
     component: lazy(() => import("@/components/projects/TextureMipmapsCanvas")),
   },
   {
+    id: "dynamic-environment-map",
+    title: "Dynamic Environment Map",
+    imageUrl: "",
+    tags: [TAGS.material],
+    component: lazy(() => import("@/components/projects/DynamicEnvMapCanvas")),
+  },
+  {
     id: "basic-transform",
     title: "Basics of transform",
     imageUrl: image_url_basic_transform,
