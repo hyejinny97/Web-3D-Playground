@@ -41,6 +41,7 @@ import image_url_lights from "@/assets/images/projects/lights.png";
 import image_url_shadow from "@/assets/images/projects/shadow.png";
 import image_url_beam_projector from "@/assets/images/projects/beam_projector.png";
 import image_url_scene_background from "@/assets/images/projects/scene_background.png";
+import image_url_dynamic_env_map from "@/assets/images/projects/dynamic_env_map.png";
 
 export const BASIC_PROJECT: ProjectType = {
   id: "base",
@@ -173,7 +174,7 @@ const MODEL_PROJECTS: ProjectType[] = [
   {
     id: "dynamic-environment-map",
     title: "Dynamic Environment Map",
-    imageUrl: "",
+    imageUrl: image_url_dynamic_env_map,
     tags: [TAGS.material],
     component: lazy(() => import("@/components/projects/DynamicEnvMapCanvas")),
   },
