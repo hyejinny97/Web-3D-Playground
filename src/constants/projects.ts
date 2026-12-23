@@ -383,6 +383,13 @@ const SCENE_PROJECTS: ProjectType[] = [
       () => import("@/components/projects/SceneBackgroundCanvas"),
     ),
   },
+  {
+    id: "fogs",
+    title: "Types of fogs",
+    imageUrl: "",
+    tags: [],
+    component: lazy(() => import("@/components/projects/FogsCanvas")),
+  },
 ];
 
 export const ALL_PROJECTS = [
