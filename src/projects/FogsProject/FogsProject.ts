@@ -2,31 +2,41 @@ import BaseProject from "../BaseProject";
 import { RenderLoop } from "@/decorators/renderLoop";
 import Model from "./helper/Model";
 import CameraZoomHelper from "@/helpers/CameraZoomHelper";
-import Fog1Service from "./helper/Fog1Service";
 import type { ConstructorProps } from "@/types/project";
 import type { FogType } from "./FogsProject.types";
 import { FOGS } from "./FogsProject.constants";
+import FogManager from "./helper/FogManager";
 
 @RenderLoop()
 class FogsProject extends BaseProject {
   declare private model: Model;
-  declare private fog1Service: Fog1Service;
+  declare private fogManager: FogManager;
   declare private fog: FogType;
 
   constructor({ canvasEl, controlUI }: Required<ConstructorProps>) {
     super({ canvasEl, controlUI });
     this.fog = FOGS.fog1;
+    this.setupScene();
+    this.setupLight();
+    this.setupModel();
+  }
+
+  init() {
+    this.setupRenderer();
+    this.setupCamera();
+    this.setupControls();
+    this.setupResizeObserver();
   }
 
   setupScene() {
     super.setupScene();
     if (!this.scene || !this.controlUI) return;
 
-    this.fog1Service = new Fog1Service({ controlUI: this.controlUI });
-    this.fog1Service.createControlUI();
-
-    this.scene.fog = this.fog1Service.fog;
-    this.scene.background = this.fog1Service.fog.color;
+    this.fogManager = new FogManager({
+      scene: this.scene,
+      controlUI: this.controlUI,
+    });
+    this.fogManager.setFogToScene(this.fog);
   }
 
   setupModel() {
@@ -42,19 +52,15 @@ class FogsProject extends BaseProject {
 
   changeFog(fog: FogType) {
     this.fog = fog;
+    this.model.reset();
+
+    this.fogManager.setFogToScene(fog);
+    this.model.createControlUI();
   }
 
   update(time: number) {
     this.model?.update(time);
-    if (this.scene && this.fog1Service) {
-      this.scene.background = this.fog1Service.fog.color;
-    }
-  }
-
-  dispose() {
-    super.dispose();
-    this.fog1Service.reset();
-    this.model.reset();
+    this.fogManager.update();
   }
 }
 
