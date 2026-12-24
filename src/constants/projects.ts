@@ -42,6 +42,7 @@ import image_url_shadow from "@/assets/images/projects/shadow.png";
 import image_url_beam_projector from "@/assets/images/projects/beam_projector.png";
 import image_url_scene_background from "@/assets/images/projects/scene_background.png";
 import image_url_dynamic_env_map from "@/assets/images/projects/dynamic_env_map.png";
+import image_url_fogs from "@/assets/images/projects/fogs.png";
 
 export const BASIC_PROJECT: ProjectType = {
   id: "base",
@@ -386,7 +387,7 @@ const SCENE_PROJECTS: ProjectType[] = [
   {
     id: "fogs",
     title: "Types of fogs",
-    imageUrl: "",
+    imageUrl: image_url_fogs,
     tags: [],
     component: lazy(() => import("@/components/projects/FogsCanvas")),
   },
