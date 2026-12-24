@@ -4,14 +4,18 @@ import Model from "./helper/Model";
 import CameraZoomHelper from "@/helpers/CameraZoomHelper";
 import Fog1Service from "./helper/Fog1Service";
 import type { ConstructorProps } from "@/types/project";
+import type { FogType } from "./FogsProject.types";
+import { FOGS } from "./FogsProject.constants";
 
 @RenderLoop()
 class FogsProject extends BaseProject {
   declare private model: Model;
   declare private fog1Service: Fog1Service;
+  declare private fog: FogType;
 
   constructor({ canvasEl, controlUI }: Required<ConstructorProps>) {
     super({ canvasEl, controlUI });
+    this.fog = FOGS.fog1;
   }
 
   setupScene() {
@@ -34,6 +38,10 @@ class FogsProject extends BaseProject {
 
     const zoomHelper = new CameraZoomHelper(this.camera!);
     zoomHelper.fit({ obj: this.scene! });
+  }
+
+  changeFog(fog: FogType) {
+    this.fog = fog;
   }
 
   update(time: number) {

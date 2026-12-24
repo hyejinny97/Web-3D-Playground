@@ -1,4 +1,7 @@
 import * as THREE from "three";
+import type { FOGS } from "./FogsProject.constants";
+
+export type FogType = (typeof FOGS)[keyof typeof FOGS];
 
 export interface ModelType {
   root: THREE.Object3D;
