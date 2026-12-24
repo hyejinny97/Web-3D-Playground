@@ -26,8 +26,11 @@ class FogsProject extends BaseProject {
   }
 
   setupModel() {
-    this.model = new Model();
-    this.scene?.add(this.model.root);
+    if (!this.scene || !this.controlUI) return;
+
+    this.model = new Model({ controlUI: this.controlUI });
+    this.model.createControlUI();
+    this.scene.add(this.model.root);
 
     const zoomHelper = new CameraZoomHelper(this.camera!);
     zoomHelper.fit({ obj: this.scene! });
@@ -43,6 +46,7 @@ class FogsProject extends BaseProject {
   dispose() {
     super.dispose();
     this.fog1Service.reset();
+    this.model.reset();
   }
 }
 
